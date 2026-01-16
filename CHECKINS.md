@@ -114,12 +114,18 @@ END LOOP
 
 ## **Questions for the TA if any:**
 
-1. TBA
+1. One of our teammates had to drop the course today, we are ok to go with 4 but are we going to get assigned a 5th person or how does that work?
+Answer: 4 is fine
 
 
 ## Note any important changes/feedback from TA discussion.
 
 * Add input / output examples to our features, to clearly show before and after
+* Suggestions to split the work
+  * Mostly will be dealt with later on, as work emerges
+  * 1-2 person focus on user study
+  * Semantic error / syntax error handling is a good split point
+  * Use ASTs
 
 ## Note any planned follow-up tasks or features still to design.
 
