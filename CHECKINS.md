@@ -43,6 +43,8 @@ If we want to format it differently for use in some data analysis, we can use ou
 
 ## **What customization will each feature enable?**
 
+* Variables allow users to have dynamic state in their program, increasing the possibilities for customization of their file
+* Conditionals allow users to check text matching, line count, or other rules
 * LOOP allows users define a transformation rule once, and apply to a file to avoid repetitive edits
 
 ## **Which features can be combined to interact in useful or creative ways?**
@@ -117,7 +119,7 @@ END LOOP
 
 ## Note any important changes/feedback from TA discussion.
 
-* TBA
+* Add input / output examples to our features, to clearly show before and after
 
 ## Note any planned follow-up tasks or features still to design.
 
