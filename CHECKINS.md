@@ -95,7 +95,7 @@ DECL newValue
 LET newValue = ;
 LOOP  
 &nbsp; IF MATCH toBeReplaced THEN   
-&nbsp; REPLACE toBeReplaced newValue 
+&nbsp; REPLACE toBeReplaced newValue  
 &nbsp; LET count = count + 1  
 &nbsp; END IF  
 &nbsp; IF MATCH count 3 THEN   
