@@ -51,52 +51,54 @@ If we want to format it differently for use in some data analysis, we can use ou
 
 >Example snippets of your DSL that illustrate at least each rich language feature, and any interesting interaction between those.
 
-Mutable:
+Mutable:   
+Declaring user-defined variables with a name, setting those variables with values (string, number), re-assigning variables with new values
 >DECL x  
 LET x = fleName  
 LET x = differentFileName  
 DECL count    
-
->LET count = 0   
+LET count = 0   
 //during loop   
 //do something, e.g. if character matches then  
 LET count = count + 1  
 //end loop
 PRINT count
 
-Conditional:
+Conditional:  
+If block that runs when condition is met
 >DECL goal
 LET goal = done  
 DECL statement  
 LET statement = yes  
-IF   
-MATCH goal  
-THEN PRINT statement   
+IF MATCH goal THEN   
+PRINT statement   
 END IF
 
 Loop:  
-###### ex1:
+ex1:  Loop through file. Whenever a text match is found, replace with new value.
 >DECL goal  
 LET goal = done  
 DECL toBeReplaced  
 LET toBeReplaced = undone  
 LOOP  
-&nbsp; IF  
-&nbsp; MATCH toBeReplaced  
-&nbsp; THEN REPLACE toBeReplaced goal  
+&nbsp; IF MATCH toBeReplaced THEN   
+&nbsp; REPLACE toBeReplaced goal  
 &nbsp; END IF  
 END LOOP
-###### ex2:
+
+ex2:  Loop through file. Whenever "," is found, replace with ";" and increment count. When count is 3, insert line break and set count to 0.
 >DECL count 
 LET count = 0  
-DECL toReplace  
-LET toReplace = ,  
+DECL toBeReplaced  
+LET toBeReplaced = ,
+DECL newValue
+LET newValue = ;
 LOOP  
-&nbsp; IF MATCH toReplace  
-&nbsp; THEN REPLACE toReplace ;  
+&nbsp; IF MATCH toBeReplaced THEN   
+&nbsp; REPLACE toBeReplaced newValue 
 &nbsp; LET count = count + 1  
 &nbsp; END IF  
-&nbsp; IF count 3  
+&nbsp; IF MATCH count 3 THEN   
 &nbsp; INSERT LINE BREAK  
 &nbsp; LET count = 0  
 &nbsp; END IF  
