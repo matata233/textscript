@@ -226,10 +226,17 @@ Answer: 4 is fine
   * We’ve made our proposal
   * Beyond defining the initial DSL proposal, we have refined several key design decisions through team discussion.In particular, we simplified the handling of counting by introducing COUNT as a built-in abstraction instead of supporting general arithmetic, and clarified that MATCH is responsible only for text matching.This keeps the language simple and avoids introducing type semantics and expression evaluation.
 
-
-
+  
 * ## Question for the TAs
 
-  * Is testing mandatory or part of the requirements for the project? If so, to what extent are we expected to implement automated testing for the final submission
   * For user study 1, can we use a mock? Or do we have to have our first version fully implemented by then
+    * Yes, we dont have to have a implementation yet.
 
+* ## Meeting note:
+
+* A way to determine start/stop of strings (quotation marks)
+  * LET x \= ","
+* More examples & before/after examples of scripts, inputs, outputs
+* LOOP enhancement:
+  * Cursor manipulation by user? (Nested loop)
+  * A way to exit a loop early
