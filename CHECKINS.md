@@ -1,3 +1,9 @@
+# Table of Contents
+
+- [Check-In #1](#check-in-1)
+- [Check-In #2](#check-in-2)
+- [Check-In #3](#check-in-3)
+
 # **CHECK-IN #1**
 
 ## **Provide a brief description of your planned DSL:**
@@ -240,3 +246,118 @@ Answer: 4 is fine
 * LOOP enhancement:
   * Cursor manipulation by user? (Nested loop)
   * A way to exit a loop early
+
+# **CHECK-IN #3**
+* Explain a mockup of your concrete language design (as used for your first user study), including descriptions of both the syntax and what is meant to happen.
+  * Include the example snippets you used in your user study, and their outputs.
+
+This domain specific language (DSL) is meant to be a language that allows someone to edit text files programmatically. For example, if you downloaded a bunch of text files from a database and you need to reformat them in a specific way, you can use our DSL to write a reusable script to reformat them as you like.
+
+[**Syntax documentation with examples**](https://docs.google.com/document/d/1oFAtihccvR0gb3VM-dQjOCW9xDVdR89SK-EJw5jD0ww/edit?usp=sharing)
+
+# Task \#1:
+
+Insert some text at the beginning of the file, but only if the file begins with the word "Hello". You can choose what text to insert.
+
+Hint: by default, text will be inserted at the very beginning of the file.
+
+Functions and syntax you might find helpful:
+
+* **DECL**
+* **LET**
+* **INSERT**
+* **MATCH**
+* **IF … THEN**
+
+Example inputs and outputs:
+
+| Input | Output |
+| :--- | :--- |
+| `Hello there` | `I inserted this textHello there` |
+| `goodbye`<br>`I don't want to talk with you` | `goodbye`<br>`I don't want to talk with you` |
+| `Goodbye Hello there` | `Goodbye Hello there` |
+| `hello there` | `hello there` |
+
+# Task \#2:
+
+Imagine this tool that always starts at the very top of the page. If you use the INSERT command immediately, your text will appear at the top, pushing everything else down.
+
+To add text to the bottom of the document, you first need to tell the tool to "read" through the entire file until it reaches the end.
+
+Functions and syntax you might find helpful:
+
+* **LOOP UNTIL**
+* **EOF (end of file)**
+* **DECL**
+* **LET**
+* **INSERT**
+
+## Now try inserting the text "Goodbye\!" on a new line at the end of the file.
+
+Example:
+
+| Before | After |
+| :--- | :--- |
+| `This is my input text file!`<br>`I hope you enjoy` | `This is my input text file!`<br>`I hope you enjoy`<br>`Goodbye!` |
+
+# Task \#3:
+
+You download a bunch of text files from a cat database, but for some reason sometimes the word "CAT" appears in all caps. Write a script that will replace only the first instance of "CAT" with "cat".
+
+Hint: there may be more than 1 solution
+
+Functions and syntax you might find helpful (not necessarily requires all of them):
+
+* **DECL**
+* **LET**
+* **LOOP UNTIL**
+* **MATCH**
+* **REPLACE**
+* **COUNT HITS**
+* **COUNT INC**
+
+Examples:
+
+| Before | After |
+| :--- | :--- |
+| `siamese CAT`<br>`name: CAT`<br>`color: white, black` | `siamese cat`<br>`name: CAT`<br>`color: white, black` |
+| `orange tabby cat`<br>`name: CATcher`<br>`color: orange` | `orange tabby cat`<br>`name: catcher`<br>`color: orange` |
+
+* Notes about your first user study.
+  * What did they find easy/difficult?
+  * Easy
+    * Experienced users found the language similar to existing string-reading languages and could quickly grasp the logic from task hints.
+    * The hidden cursor and global counter concepts felt natural to some as a way of "formatting things as they come"
+    * Some participants quickly recognized the cursor started at 0 and required no loop for the first task, with or without explaining the cursor
+  * Difficult
+    * It was not inherently easy to understand that MATCH does not move the cursor; users expected the cursor to advance after a match.
+    * Users consistently forgot END IF and END LOOP tags because they were missing from the documentation hints. The lack of symbols and punctuation makes it difficult to visually parse loop bodies and long conditional sequences
+    * Using empty loops just to advance the cursor to the end of a file (EOF) felt unintuitive and tedious
+    * Even when users understood why LOOP UNTIL EOF was needed, they found it hard to tell from reading the code that the loop was only advancing the cursor rather than performing work
+    * Users found the single global COUNT too limiting for keeping track of multiple items and expected standard variable declarations
+  * What did you learn from your user(s)?
+    * Users questioned the necessity of using COUNT keywords instead of standard variables with operators. A single global counter is a major limitation; users suggested that trackers should be relegated to multiple variables to handle complex tasks
+    * The lack of symbols and punctuation makes it difficult to visually parse loop bodies and long conditional sequences
+    * Some users were able to use the language correctly once the cursor model was understood, but still found certain constructs (e.g., empty loops for cursor movement) difficult to interpret when reading code
+  * Is there anything you would have done differently? Can this be done for your final user study?
+    * Maybe we can allow user to declare their own counter with variables, removing COUNT keywords
+    * ?
+
+* What changes to your language design have you made so far, or are considering?
+  * How does this affect the example snippets you include here?
+    * We’ve updated our design on LOOP to LOOP until
+      *  It creates a WHILE-style loop rather than a static linear scan
+      *  Users can still scan through the whole file (e.g., LOOP UNTIL EOF)
+      * Users can bind loops to variables (e.g., LOOP UNTIL COUNT HITS 5).
+      * Users can bind loops to pattern matching (e.g., LOOP UNTIL MATCH "CAT").
+    * Nested loop
+      * ?
+* Any changes to your project timeline/plan that you need to make?
+* Are there new tests you can write now, based on your current project status?
+  * How can your snippets be made into unit tests, and for which component(s)?
+    * By using snippets from the syntax doc as test cases, ensure that the "official" way of using the DSL is always functional, e.g. missing close tag keywords
+    * Case sensitivity
+  * What about planned error handling in your components? Tests for these?
+    * Syntax that user has made in the study can be great test cases to help us to build a robust DSL
+* Meeting notes
+  *
