@@ -351,7 +351,6 @@ Examples:
       * Users can bind loops to variables (e.g., LOOP UNTIL COUNT HITS 5).
       * Users can bind loops to pattern matching (e.g., LOOP UNTIL MATCH "CAT").
     * Nested loop
-      * ?
 * Any changes to your project timeline/plan that you need to make?
 * Are there new tests you can write now, based on your current project status?
   * How can your snippets be made into unit tests, and for which component(s)?
@@ -359,5 +358,13 @@ Examples:
     * Case sensitivity
   * What about planned error handling in your components? Tests for these?
     * Syntax that user has made in the study can be great test cases to help us to build a robust DSL
-* Meeting notes
-  *
+
+# Meeting notes
+### We are planning for the following changes
+- Allow users to manually move the cursor forward or backward, by getting the curent cursor index and math operation with variable/number
+- INSERT operations will automatically advance the cursor to the end of the inserted text
+- The text file buffer will update dynamically and immediately reflect changes
+- Remove specific COUNT keywords (like COUNT HITS, COUNT INC, COUNT REST) and allow user to declare their own counter variables
+- Implement support for nested loops (loops inside loops) as suggested
+- Update syntax to allow standard integer, string variable declarations
+- Implement standard conditional checks (>, <, =) for conditional to support the change of removing COUNT
