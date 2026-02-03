@@ -1,7 +1,7 @@
 package ast;
 
 import visitors.TextScriptVisitor;
-import libs.Node;
+
 import java.util.List;
 
 public class Program extends Node {
