@@ -1,4 +1,6 @@
-package ast;
+package visitors;
+
+import ast.Program;
 
 public interface TextScriptVisitor<C,T> {
     T visit(C context, Program p);
