@@ -332,4 +332,5 @@ public class LexerTest {
         assertEquals(TextScriptLexer.END_LOOP, tokens.get(i++).getType());
     }
 
+    // TODO: fail cases
 }
