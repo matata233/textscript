@@ -5,9 +5,9 @@ import visitors.TextScriptVisitor;
 public class MathOperation extends Exp {
     private final Exp left;
     private final Exp right;
-    private final Operator op;
+    private final MathOperator op;
 
-    public MathOperation(Exp left, Exp right, Operator op) {
+    public MathOperation(Exp left, Exp right, MathOperator op) {
         this.left = left;
         this.right = right;
         this.op = op;
@@ -21,7 +21,7 @@ public class MathOperation extends Exp {
         return right;
     }
 
-    public Operator getOp() {
+    public MathOperator getOp() {
         return op;
     }
 

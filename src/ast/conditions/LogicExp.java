@@ -1,17 +1,13 @@
-package ast.statements;
+package ast.conditions;
 
 import ast.expressions.Exp;
 import visitors.TextScriptVisitor;
 
-public class Match extends Statement{
-    private final Exp exp;
+public class LogicExp extends Condition{
+    public final Exp exp;
 
-    public Match(Exp exp) {
+    public LogicExp(Exp exp) {
         this.exp = exp;
-    }
-
-    public Exp getExp() {
-        return exp;
     }
 
     @Override

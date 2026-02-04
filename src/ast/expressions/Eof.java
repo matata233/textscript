@@ -1,9 +1,13 @@
-package ast;
+package ast.expressions;
 
 import visitors.TextScriptVisitor;
 
-// TODO: I'm kinda stuck on how to implement this
-public class Condition extends Node {
+public class Eof extends Exp {
+    @Override
+    public String toString() {
+        return "EOF";
+    }
+
     @Override
     public <C, T> T accept(C context, TextScriptVisitor<C, T> v) {
         return v.visit(context, this);
