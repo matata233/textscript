@@ -4,7 +4,7 @@ import visitors.TextScriptVisitor;
 
 import java.util.Objects;
 
-public class Name extends Exp{
+public class Name extends Exp {
     private final String text;
 
     public Name(String text) {
