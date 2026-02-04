@@ -1,17 +1,20 @@
 package ast.conditions;
 
+import ast.expressions.ComparisonOperator;
 import ast.expressions.Exp;
 import ast.expressions.MathOperator;
 import visitors.TextScriptVisitor;
 
+import javax.swing.*;
+
 public class Comparison extends Condition {
     public final Exp left;
-    public final MathOperator mathOperator; // Or use your Operator enum!
+    public final ComparisonOperator comparisonOperator;
     public final Exp right;
 
-    public Comparison(Exp left, MathOperator mathOperator, Exp right) {
+    public Comparison(Exp left, ComparisonOperator comparisonOperator, Exp right) {
         this.left = left;
-        this.mathOperator = mathOperator;
+        this.comparisonOperator = comparisonOperator;
         this.right = right;
     }
 
