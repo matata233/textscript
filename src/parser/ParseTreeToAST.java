@@ -1,6 +1,7 @@
 package parser;
 
 import ast.*;
+import ast.expressions.Number;
 import ast.statements.*;
 import ast.expressions.*;
 import ast.conditions.*;
@@ -74,8 +75,29 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
 
     @Override
     public Exp visitExp(TextScriptParser.ExpContext ctx) {
-        // TODO
-        return null;
+        if (ctx.exp() != null) {
+            // Context can only have one of add, subtract, multiply, or divide
+            MathOperator ctx_math_operator = MathOperator.ADD;
+            if (ctx.MINUS() != null) ctx_math_operator = MathOperator.SUBTRACT;
+            if (ctx.MULT() != null) ctx_math_operator = MathOperator.MULTIPLY;
+            if (ctx.DIV() != null) ctx_math_operator = MathOperator.DIVIDE;
+            return new MathOperation(
+                    (Exp) ctx.exp().getFirst().accept(this),
+                    (Exp) ctx.exp().getLast().accept(this),
+                    ctx_math_operator);
+        } else if (ctx.name() != null) {
+            return (Name) ctx.name().accept(this);
+        } else if (ctx.CURSOR() != null) {
+            return (Cursor) ctx.CURSOR().accept(this);
+        } else if (ctx.K_EOF() != null) {
+            return (Eof) ctx.K_EOF().accept(this);
+        } else if (ctx.NUM() != null) {
+            return new Number(Integer.parseInt(ctx.NUM().getText()));
+        } else if (ctx.STRING() != null) {
+            return new Text(ctx.STRING().getText());
+        } else {
+            throw new RuntimeException("Expression parse tree with invalid context information");
+        }
     }
 
     @Override
@@ -85,7 +107,22 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
 
     @Override
     public Condition visitCondition(TextScriptParser.ConditionContext ctx) {
-        // TODO: not sure how condition is implemented
-        return null;
+        if (ctx.exp() != null && ctx.exp().toArray().length > 1) {
+            ComparisonOperator ctx_comparison_operator = ComparisonOperator.EQ;
+            if (ctx.LT() != null) ctx_comparison_operator = ComparisonOperator.LT;
+            if (ctx.LE() != null) ctx_comparison_operator = ComparisonOperator.LE;
+            if (ctx.GT() != null) ctx_comparison_operator = ComparisonOperator.GT;
+            if (ctx.GE() != null) ctx_comparison_operator = ComparisonOperator.GE;
+            return new Comparison(
+                    (Exp) ctx.exp().getFirst().accept(this),
+                    ctx_comparison_operator,
+                    (Exp) ctx.exp().getLast().accept(this));
+        } else if (ctx.MATCH() != null) {
+            return new Match((Exp) ctx.MATCH().accept(this));
+        } else if (ctx.exp() != null && ctx.exp().toArray().length == 1) {
+            return new LogicExp((Exp) ctx.exp().getFirst().accept(this));
+        } else {
+            throw new RuntimeException("Expression parse tree with invalid context information");
+        }
     }
 }
