@@ -1,6 +1,6 @@
 package ast.statements;
 
-import ast.Condition;
+import ast.conditions.Condition;
 import visitors.TextScriptVisitor;
 
 import java.util.List;

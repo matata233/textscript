@@ -1,14 +1,15 @@
 package ast.expressions;
 
-public enum Operator {
-    ADD("+"),
-    SUBTRACT("-"),
-    MULTIPLY("*"),
-    DIVIDE("/");
+public enum ComparisonOperator {
+    EQ("="),
+    LT("<"),
+    LE("<="),
+    GT(">"),
+    GE(">=");
 
     private final String operation;
 
-    Operator(String operation) {
+    ComparisonOperator(String operation) {
         this.operation = operation;
     }
 
