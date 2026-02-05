@@ -143,7 +143,7 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
             if (ctx.GT() != null) ctx_comparison_operator = ComparisonOperator.GT;
             if (ctx.GE() != null) ctx_comparison_operator = ComparisonOperator.GE;
             return new Comparison(
-                    // change to use index like how alias example works from tinyVars   
+                    // change to use index like how alias example works from tinyVars
                     (Exp) ctx.exp(0).accept(this),
                     ctx_comparison_operator,
                     (Exp) ctx.exp(1).accept(this));

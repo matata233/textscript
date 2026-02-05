@@ -1,6 +1,7 @@
 package parser;
 
 import ast.Program;
+import ast.conditions.Comparison;
 import ast.conditions.Match;
 import ast.expressions.*;
 import ast.expressions.Number;
@@ -113,7 +114,26 @@ public class ParserTest {
                 """;
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
-        //TODO
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Replace replaceComma = new Replace(new Text(","));
+        Match matchPeriod = new Match(new Text("."));
+        List<Statement> ifBody = new ArrayList<>();
+        ifBody.add(replaceComma);
+        IfThen ifStmt = new IfThen(matchPeriod, ifBody);
+        Comparison loopCondition = new Comparison(
+                new Cursor(),
+                ComparisonOperator.EQ,
+                new Eof()
+        );
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(ifStmt);
+        LoopUntil loopStmt = new LoopUntil(loopCondition, loopBody);
+        List<Statement> programStatements = new ArrayList<>();
+        programStatements.add(loopStmt);
+        Program expectedAst = new Program(programStatements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
@@ -130,7 +150,36 @@ public class ParserTest {
                 """;
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
-        //TODO
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Decl declCount = new Decl(new Name("count"));
+        Let letCountZero = new Let(new Name("count"), new Number(0));
+        Replace replaceCat = new Replace(new Text("CAT"));
+        MathOperation addOne = new MathOperation(
+                new Name("count"),
+                new Number(1),
+                MathOperator.ADD // Check if your enum is MathOp or MathOperator
+        );
+        Let letCountInc = new Let(new Name("count"), addOne);
+        List<Statement> ifBody = new ArrayList<>();
+        ifBody.add(replaceCat);
+        ifBody.add(letCountInc);
+        IfThen ifStmt = new IfThen(new Match(new Text("cat")), ifBody);
+        Comparison loopCond = new Comparison(
+                new Name("count"),
+                ComparisonOperator.EQ,
+                new Number(3)
+        );
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(ifStmt); // The IF is inside the LOOP
+        LoopUntil loopStmt = new LoopUntil(loopCond, loopBody);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(declCount);
+        statements.add(letCountZero);
+        statements.add(loopStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
@@ -144,7 +193,26 @@ public class ParserTest {
                 """;
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
-        //TODO
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Replace replaceEmpty = new Replace(new Text(""));
+        Match matchSpace = new Match(new Text(" "));
+        List<Statement> ifBody = new ArrayList<>();
+        ifBody.add(replaceEmpty);
+        IfThen ifStmt = new IfThen(matchSpace, ifBody);
+        Comparison loopCond = new Comparison(
+                new Cursor(),
+                ComparisonOperator.EQ,
+                new Eof()
+        );
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(ifStmt);
+        LoopUntil loopStmt = new LoopUntil(loopCond, loopBody);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(loopStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
@@ -166,7 +234,47 @@ public class ParserTest {
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
         System.out.println(tree.toStringTree(new TextScriptParser(null)));
-        //TODO
+
+        Program actualAst = parseToAST(input);
+        Decl declCount = new Decl(new Name("count"));
+        Let letCountZero = new Let(new Name("count"), new Number(0));
+        Replace replaceSemi = new Replace(new Text(";"));
+        MathOperation addOne = new MathOperation(
+                new Name("count"),
+                new Number(1),
+                MathOperator.ADD
+        );
+        Let letCountInc = new Let(new Name("count"), addOne);
+        List<Statement> ifBody1 = new ArrayList<>();
+        ifBody1.add(replaceSemi);
+        ifBody1.add(letCountInc);
+        IfThen ifComma = new IfThen(new Match(new Text(",")), ifBody1);
+        Comparison countEq3 = new Comparison(
+                new Name("count"),
+                ComparisonOperator.EQ,
+                new Number(3)
+        );
+        Insert insertNewline = new Insert(new Text("\\n"));
+        Let letCountReset = new Let(new Name("count"), new Number(0));
+        List<Statement> ifBody2 = new ArrayList<>();
+        ifBody2.add(insertNewline);
+        ifBody2.add(letCountReset);
+        IfThen ifCount = new IfThen(countEq3, ifBody2);
+        Comparison loopCond = new Comparison(
+                new Cursor(),
+                ComparisonOperator.EQ,
+                new Eof()
+        );
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(ifComma);
+        loopBody.add(ifCount); // Important: Added AFTER the first IF
+        LoopUntil loopStmt = new LoopUntil(loopCond, loopBody);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(declCount);
+        statements.add(letCountZero);
+        statements.add(loopStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
