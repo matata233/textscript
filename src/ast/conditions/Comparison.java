@@ -6,6 +6,7 @@ import ast.expressions.MathOperator;
 import visitors.TextScriptVisitor;
 
 import javax.swing.*;
+import java.util.Objects;
 
 public class Comparison extends Condition {
     public final Exp left;
@@ -21,5 +22,18 @@ public class Comparison extends Condition {
     @Override
     public <C, T> T accept(C context, TextScriptVisitor<C, T> v) {
         return v.visit(context, this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Comparison that = (Comparison) o;
+        return Objects.equals(left, that.left) && comparisonOperator == that.comparisonOperator && Objects.equals(right, that.right);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(left, comparisonOperator, right);
     }
 }

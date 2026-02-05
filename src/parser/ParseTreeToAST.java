@@ -75,26 +75,38 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
 
     @Override
     public Exp visitExp(TextScriptParser.ExpContext ctx) {
-        if (ctx.exp() != null) {
+        if (ctx.STRING() != null) {
+            String rawText = ctx.STRING().getText();
+            // remove the quotation
+            String cleanText = rawText.substring(1, rawText.length() - 1);
+            return new Text(cleanText);
+        }
+        else if (ctx.NUM() != null) {
+            return new Number(Integer.parseInt(ctx.NUM().getText()));
+        }
+        else if (ctx.CURSOR() != null) {
+            // Just return the node.
+            return new Cursor();
+        }
+        else if (ctx.K_EOF() != null) {
+            // Just return the node.
+            return new Eof();
+        }
+        else if (ctx.name() != null) {
+            return (Exp) ctx.name().accept(this);
+        }
+        // ctx.exp() will return a list and never be null
+        else if (!ctx.exp().isEmpty()) {
             // Context can only have one of add, subtract, multiply, or divide
             MathOperator ctx_math_operator = MathOperator.ADD;
             if (ctx.MINUS() != null) ctx_math_operator = MathOperator.SUBTRACT;
             if (ctx.MULT() != null) ctx_math_operator = MathOperator.MULTIPLY;
             if (ctx.DIV() != null) ctx_math_operator = MathOperator.DIVIDE;
             return new MathOperation(
-                    (Exp) ctx.exp().getFirst().accept(this),
-                    (Exp) ctx.exp().getLast().accept(this),
+                    // change to use index like how alias example works from tinyVars
+                    (Exp) ctx.exp(0).accept(this),
+                    (Exp) ctx.exp(1).accept(this),
                     ctx_math_operator);
-        } else if (ctx.name() != null) {
-            return (Name) ctx.name().accept(this);
-        } else if (ctx.CURSOR() != null) {
-            return (Cursor) ctx.CURSOR().accept(this);
-        } else if (ctx.K_EOF() != null) {
-            return (Eof) ctx.K_EOF().accept(this);
-        } else if (ctx.NUM() != null) {
-            return new Number(Integer.parseInt(ctx.NUM().getText()));
-        } else if (ctx.STRING() != null) {
-            return new Text(ctx.STRING().getText());
         } else {
             throw new RuntimeException("Expression parse tree with invalid context information");
         }

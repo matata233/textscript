@@ -1,5 +1,11 @@
 package parser;
 
+import ast.Program;
+import ast.expressions.Eof;
+import ast.expressions.Text;
+import ast.statements.Insert;
+import ast.statements.JumpTo;
+import ast.statements.Statement;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
@@ -7,6 +13,7 @@ import org.antlr.v4.runtime.TokenStream;
 import org.junit.Test;
 import parser.TextScriptLexer;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,7 +21,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
 public class ParserTest {
-// TODO: build the actual test after AST is defined
     private TextScriptParser.ProgramContext parseScript(String input) {
         TextScriptLexer lexer = new TextScriptLexer(CharStreams.fromString(input));
         lexer.reset();
@@ -22,13 +28,27 @@ public class ParserTest {
         TextScriptParser parser = new TextScriptParser(tokens);
         return parser.program();
     }
+
+    // Helper: Parses text and returns the Root AST Node (Program)
+    private Program parseToAST(String input) {
+        TextScriptParser.ProgramContext tree = parseScript(input);
+        ParseTreeToAST visitor = new ParseTreeToAST();
+        return visitor.visitProgram(tree);
+    }
     @Test
     public void testExample1_InsertString() {
         String input = "INSERT \"Hello! \"\n"; // Needs newline at end!
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
         System.out.println(tree.toStringTree(new TextScriptParser(null)));
-        //TODO
+
+        Program actualAst = parseToAST(input);
+        Text textArg = new Text("Hello! ");
+        Insert insertStmt = new Insert(textArg);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(insertStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
@@ -40,7 +60,18 @@ public class ParserTest {
                 """;
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
-        //TODO
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        JumpTo jump = new JumpTo(new Eof());
+        Insert insertNewline = new Insert(new Text("\\n"));
+        Insert insertGoodbye = new Insert(new Text("Goodbye!"));
+        List<Statement> statements = new ArrayList<>();
+        statements.add(jump);
+        statements.add(insertNewline);
+        statements.add(insertGoodbye);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
