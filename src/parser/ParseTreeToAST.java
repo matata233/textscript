@@ -18,7 +18,11 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
     public Program visitProgram(TextScriptParser.ProgramContext ctx) {
         List<Statement> statements = new ArrayList<>();
         for(TextScriptParser.StatementContext s : ctx.statement()) {
-            statements.add((Statement) s.accept(this));
+            Statement statement = (Statement) s.accept(this);
+            // FIX: Only add if valid (skips empty)
+            if (statement != null) {
+                statements.add(statement);
+            }
         }
         return new Program(statements);
     }
@@ -33,7 +37,12 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
         return new Decl((Name) ctx.name().accept(this));
     }
 
-    // public visitEmpty(), not sure if we need this one
+    // Don't need to build a node for this, but we need to let AST to skip this one on parsed tree from ANTLR
+    // For example, if user does not write any statement in a loop or if block
+    @Override
+    public Statement visitEmpty(TextScriptParser.EmptyContext ctx) {
+        return null;
+    }
 
     @Override
     public Let visitAssign(TextScriptParser.AssignContext ctx) {
@@ -59,7 +68,11 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
     public IfThen visitIf_stmt(TextScriptParser.If_stmtContext ctx) {
         List<Statement> statements = new ArrayList<>();
         for(TextScriptParser.StatementContext s : ctx.statement()) {
-            statements.add((Statement) s.accept(this));
+            Statement statement = (Statement) s.accept(this);
+            // FIX: Only add if valid (skips empty)
+            if (statement != null) {
+                statements.add(statement);
+            }
         }
         return new IfThen((Condition) ctx.condition().accept(this), statements);
     }
@@ -68,7 +81,11 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
     public LoopUntil visitLoop_stmt(TextScriptParser.Loop_stmtContext ctx) {
         List<Statement> statements = new ArrayList<>();
         for(TextScriptParser.StatementContext s : ctx.statement()) {
-            statements.add((Statement) s.accept(this));
+            Statement statement = (Statement) s.accept(this);
+            // FIX: Only add if valid (skips empty)
+            if (statement != null) {
+                statements.add(statement);
+            }
         }
         return new LoopUntil((Condition) ctx.condition().accept(this), statements);
     }
@@ -126,11 +143,13 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
             if (ctx.GT() != null) ctx_comparison_operator = ComparisonOperator.GT;
             if (ctx.GE() != null) ctx_comparison_operator = ComparisonOperator.GE;
             return new Comparison(
-                    (Exp) ctx.exp().getFirst().accept(this),
+                    // change to use index like how alias example works from tinyVars   
+                    (Exp) ctx.exp(0).accept(this),
                     ctx_comparison_operator,
-                    (Exp) ctx.exp().getLast().accept(this));
+                    (Exp) ctx.exp(1).accept(this));
         } else if (ctx.MATCH() != null) {
-            return new Match((Exp) ctx.MATCH().accept(this));
+            // FIX: a typo here, should pass ctx.exp not ctx.MATCH
+            return new Match((Exp) ctx.exp(0).accept(this));
         } else if (ctx.exp() != null && ctx.exp().toArray().length == 1) {
             return new LogicExp((Exp) ctx.exp().getFirst().accept(this));
         } else {

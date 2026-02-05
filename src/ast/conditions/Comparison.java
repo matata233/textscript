@@ -36,4 +36,13 @@ public class Comparison extends Condition {
     public int hashCode() {
         return Objects.hash(left, comparisonOperator, right);
     }
+
+    @Override
+    public String toString() {
+        return "Comparison{" +
+                "left=" + left +
+                ", comparisonOperator=" + comparisonOperator +
+                ", right=" + right +
+                '}';
+    }
 }

@@ -33,4 +33,11 @@ public class Decl extends Statement {
     public int hashCode() {
         return Objects.hash(name);
     }
+
+    @Override
+    public String toString() {
+        return "Decl{" +
+                "name=" + name +
+                '}';
+    }
 }

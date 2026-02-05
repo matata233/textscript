@@ -16,11 +16,6 @@ public class Number extends Exp {
     }
 
     @Override
-    public String toString() {
-        return String.valueOf(getValue());
-    }
-
-    @Override
     public <C, T> T accept(C context, TextScriptVisitor<C, T> v) {
         return v.visit(context, this);
     }
@@ -36,5 +31,12 @@ public class Number extends Exp {
     @Override
     public int hashCode() {
         return Objects.hash(value);
+    }
+
+    @Override
+    public String toString() {
+        return "Number{" +
+                "value=" + value +
+                '}';
     }
 }

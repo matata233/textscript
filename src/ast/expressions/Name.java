@@ -34,4 +34,11 @@ public class Name extends Exp {
     public int hashCode() {
         return text != null ? text.hashCode() : 0;
     }
+
+    @Override
+    public String toString() {
+        return "Name{" +
+                "text='" + text + '\'' +
+                '}';
+    }
 }

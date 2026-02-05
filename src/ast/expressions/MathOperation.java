@@ -44,4 +44,13 @@ public class MathOperation extends Exp {
     public int hashCode() {
         return Objects.hash(left, right, op);
     }
+
+    @Override
+    public String toString() {
+        return "MathOperation{" +
+                "left=" + left +
+                ", right=" + right +
+                ", op=" + op +
+                '}';
+    }
 }

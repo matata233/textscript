@@ -34,4 +34,11 @@ public class Match extends Condition {
     public int hashCode() {
         return Objects.hash(exp);
     }
+
+    @Override
+    public String toString() {
+        return "Match{" +
+                "exp=" + exp +
+                '}';
+    }
 }

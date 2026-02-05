@@ -1,17 +1,17 @@
 package parser;
 
 import ast.Program;
-import ast.expressions.Eof;
-import ast.expressions.Text;
-import ast.statements.Insert;
-import ast.statements.JumpTo;
-import ast.statements.Statement;
+import ast.conditions.Match;
+import ast.expressions.*;
+import ast.expressions.Number;
+import ast.statements.*;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.TokenStream;
 import org.junit.Test;
 import parser.TextScriptLexer;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +85,21 @@ public class ParserTest {
                 """;
         TextScriptParser.ProgramContext tree = parseScript(input);
         assertNotNull(tree);
-        //TODO
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Match matchCat = new Match(new Text("CAT"));
+        List<Statement> loopBody = new ArrayList<>();
+        LoopUntil loopStmt = new LoopUntil(matchCat, loopBody);
+        Insert insertNewline = new Insert(new Text("\\n"));
+        List<Statement> ifBody = new ArrayList<>();
+        ifBody.add(insertNewline);
+        IfThen ifStmt = new IfThen(new Match(new Text("CAT")), ifBody);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(loopStmt);
+        statements.add(ifStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     @Test
@@ -153,6 +167,36 @@ public class ParserTest {
         assertNotNull(tree);
         System.out.println(tree.toStringTree(new TextScriptParser(null)));
         //TODO
+    }
+
+    @Test
+    public void testExample8_MathPrecedence() {
+        String input = """
+                DECL x
+                LET x, 2 + 3 * 4
+                """;
+        TextScriptParser.ProgramContext tree = parseScript(input);
+        assertNotNull(tree);
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Decl decl = new Decl(new Name("x"));
+        MathOperation mult = new MathOperation(
+                new Number(3),
+                new Number(4),
+                MathOperator.MULTIPLY
+        );
+        MathOperation add = new MathOperation(
+                new Number(2),
+                mult,
+                MathOperator.ADD
+        );
+        Let letStmt = new Let(new Name("x"), add);
+        List<Statement> statements = new ArrayList<>();
+        statements.add(decl);
+        statements.add(letStmt);
+        Program expectedAst = new Program(statements);
+        assertEquals(expectedAst, actualAst);
     }
 
     // --- NEGATIVE TESTS ---

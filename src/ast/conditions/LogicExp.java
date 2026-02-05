@@ -29,4 +29,11 @@ public class LogicExp extends Condition{
     public int hashCode() {
         return Objects.hash(exp);
     }
+
+    @Override
+    public String toString() {
+        return "LogicExp{" +
+                "exp=" + exp +
+                '}';
+    }
 }

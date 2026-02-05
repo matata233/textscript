@@ -35,4 +35,11 @@ public class Program extends Node {
     public int hashCode() {
         return Objects.hash(statements);
     }
+
+    @Override
+    public String toString() {
+        return "Program{" +
+                "statements=" + statements +
+                '}';
+    }
 }

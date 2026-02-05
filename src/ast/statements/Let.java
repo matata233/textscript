@@ -40,4 +40,12 @@ public class Let extends Statement {
     public int hashCode() {
         return Objects.hash(name, exp);
     }
+
+    @Override
+    public String toString() {
+        return "Let{" +
+                "name=" + name +
+                ", exp=" + exp +
+                '}';
+    }
 }

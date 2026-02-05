@@ -33,4 +33,11 @@ public class JumpTo extends Statement {
     public int hashCode() {
         return Objects.hash(exp);
     }
+
+    @Override
+    public String toString() {
+        return "JumpTo{" +
+                "exp=" + exp +
+                '}';
+    }
 }

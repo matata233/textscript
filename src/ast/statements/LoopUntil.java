@@ -40,4 +40,12 @@ public class LoopUntil extends Statement {
     public int hashCode() {
         return Objects.hash(condition, statements);
     }
+
+    @Override
+    public String toString() {
+        return "LoopUntil{" +
+                "condition=" + condition +
+                ", statements=" + statements +
+                '}';
+    }
 }

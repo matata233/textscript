@@ -32,4 +32,11 @@ public class Text extends Exp {
     public int hashCode() {
         return Objects.hash(value);
     }
+
+    @Override
+    public String toString() {
+        return "Text{" +
+                "value='" + value + '\'' +
+                '}';
+    }
 }

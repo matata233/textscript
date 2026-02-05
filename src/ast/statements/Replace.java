@@ -33,4 +33,11 @@ public class Replace extends Statement{
     public int hashCode() {
         return Objects.hash(exp);
     }
+
+    @Override
+    public String toString() {
+        return "Replace{" +
+                "exp=" + exp +
+                '}';
+    }
 }

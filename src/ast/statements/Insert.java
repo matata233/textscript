@@ -33,4 +33,11 @@ public class Insert extends Statement{
     public int hashCode() {
         return Objects.hash(exp);
     }
+
+    @Override
+    public String toString() {
+        return "Insert{" +
+                "exp=" + exp +
+                '}';
+    }
 }
