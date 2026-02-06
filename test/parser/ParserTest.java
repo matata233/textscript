@@ -6,10 +6,7 @@ import ast.conditions.Match;
 import ast.expressions.*;
 import ast.expressions.Number;
 import ast.statements.*;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.*;
 import org.junit.Test;
 import parser.TextScriptLexer;
 
@@ -18,15 +15,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.*;
 
 public class ParserTest {
+
+    // Modified from https://stackoverflow.com/a/26573239
+    public static class ThrowingErrorListener extends BaseErrorListener {
+        public static final ThrowingErrorListener INSTANCE = new ThrowingErrorListener();
+        @Override
+        public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e)
+                throws RuntimeException {
+            throw new RuntimeException(msg, e);
+        }
+    }
+
+
     private TextScriptParser.ProgramContext parseScript(String input) {
         TextScriptLexer lexer = new TextScriptLexer(CharStreams.fromString(input));
         lexer.reset();
+        lexer.removeErrorListeners();;
+        lexer.addErrorListener(ThrowingErrorListener.INSTANCE);
         TokenStream tokens = new CommonTokenStream(lexer);
         TextScriptParser parser = new TextScriptParser(tokens);
+        parser.removeErrorListeners();
+        parser.addErrorListener(ThrowingErrorListener.INSTANCE);
         return parser.program();
     }
 
@@ -313,8 +325,12 @@ public class ParserTest {
     public void testFail_InvalidCommand() {
         // "DECLx" should trigger UNKNOWN_CMD -> Mismatched Input exception
         String input = "DECLx count\n";
-        parseScript(input);
-        //TODO
+        try {
+            parseScript(input);
+            fail();
+        } catch (Exception e) {
+            assertEquals("mismatched input 'DECLx' expecting {<EOF>, DECL, LET, INSERT, REPLACE, JUMP_TO, IF, LOOP_UNTIL, STMT_NEWLINE}", e.getMessage());
+        }
     }
 
     @Test
@@ -325,16 +341,24 @@ public class ParserTest {
                 REPLACE "dog"
                 END IF
                 """;
-        parseScript(input);
-        //TODO
+        try {
+            parseScript(input);
+            fail();
+        } catch (Exception e) {
+            assertEquals("mismatched input '\\n' expecting {'THEN', '+', '-', '*', '/'}", e.getMessage());
+        }
     }
 
     @Test
     public void testFail_DeclCursor() {
         // Should fail because CURSOR is not a NAME
         String input = "DECL CURSOR\n";
-        parseScript(input);
-        //TODO
+        try {
+            parseScript(input);
+            fail();
+        } catch (Exception e) {
+            assertEquals("mismatched input 'CURSOR' expecting NAME", e.getMessage());
+        }
     }
 
 
