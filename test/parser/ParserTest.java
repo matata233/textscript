@@ -395,8 +395,12 @@ public class ParserTest {
                 DECL y
                 LET y, "/""
                 """;
-        parseScript(input);
-        //TODO
+        try {
+            parseScript(input);
+            fail();
+        } catch (Exception e) {
+            assertEquals("mismatched input 'hello' expecting {'+', '-', '*', '/', NEWLINE}", e.getMessage());
+        }
     }
 
 }
