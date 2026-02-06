@@ -319,6 +319,32 @@ public class ParserTest {
         assertEquals(expectedAst, actualAst);
     }
 
+    @Test
+    public void testExample8_EscapeDoubleQuote() {
+        String input = """
+                DECL x
+                LET x, "he said \\"hello\\"."
+                DECL y
+                LET y, "/\\""
+                """;
+        TextScriptParser.ProgramContext tree = parseScript(input);
+        assertNotNull(tree);
+        System.out.println(tree.toStringTree(new TextScriptParser(null)));
+
+        Program actualAst = parseToAST(input);
+        Let letX = new Let(new Name("x"), new Text("he said \\\"hello\\\"."));
+        Let letY = new Let(new Name("y"), new Text("/\\\""));
+        List<Statement> statements = new ArrayList<>();
+        statements.add(new Decl(new Name("x")));
+        statements.add(letX);
+        statements.add(new Decl(new Name("y")));
+        statements.add(letY);
+        Program expectedAst = new Program(statements);
+
+        assertEquals(expectedAst, actualAst);
+    }
+
+    // TODO: fail cases
     // --- NEGATIVE TESTS ---
 
     @Test
@@ -361,5 +387,16 @@ public class ParserTest {
         }
     }
 
+    @Test
+    public void testFail_MissingEscapeDoubleQuote() {
+        String input = """
+                DECL x
+                LET x, "he said "hello"."
+                DECL y
+                LET y, "/""
+                """;
+        parseScript(input);
+        //TODO
+    }
 
 }

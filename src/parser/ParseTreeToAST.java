@@ -151,7 +151,7 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
             // FIX: a typo here, should pass ctx.exp not ctx.MATCH
             return new Match((Exp) ctx.exp(0).accept(this));
         } else if (ctx.exp() != null && ctx.exp().toArray().length == 1) {
-            return new LogicExp((Exp) ctx.exp().getFirst().accept(this));
+            return new LogicExp((Exp) ctx.exp().get(0).accept(this));
         } else {
             throw new RuntimeException("Expression parse tree with invalid context information");
         }
