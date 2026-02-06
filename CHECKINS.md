@@ -3,6 +3,7 @@
 - [Check-In #1](#check-in-1)
 - [Check-In #2](#check-in-2)
 - [Check-In #3](#check-in-3)
+- [Check-In #4](#check-in-4)
 
 # **CHECK-IN #1**
 
@@ -359,7 +360,7 @@ Examples:
   * What about planned error handling in your components? Tests for these?
     * Syntax that user has made in the study can be great test cases to help us to build a robust DSL
 
-# Meeting notes
+## Meeting notes
 ### We are planning for the following changes
 - Allow users to manually move the cursor forward or backward, by getting the curent cursor index and math operation with variable/number
 - INSERT operations will automatically advance the cursor to the end of the inserted text
@@ -368,3 +369,40 @@ Examples:
 - Implement support for nested loops (loops inside loops) as suggested
 - Update syntax to allow standard integer, string variable declarations
 - Implement standard conditional checks (>, <, =) for conditional to support the change of removing COUNT
+
+# **CHECK-IN #4**
+
+## Status of implementation
+### Component-wise progress
+- Parser + lexer grammar - done 
+- ParseToAST - done
+- Evaluator - only skeleton
+- The following components TODO
+  - User interact console
+  - Impl of evaluator
+  - Impl of fileContext (printwriter and so on,  manipulation with text files)
+  - Impl error handling
+  - Ast validator
+  - Evaluator test cases
+### Which tests are passing, and which not?
+  * Parser and lexer tests
+    * Done but more edge cases can be added 
+### Which extra tests still need to be written made?
+ - Maybe some extra tests on our parser
+ - Evaluator
+ - End to end
+### Plans for final user study.
+#### Are there any major differences from the previous one? If so, what are the reasons?
+- New syntax changes \+ functionality to reflect user feedback
+#### Make sure to find suitable users (different from the first study\!)
+### Planned timeline for the remaining days.
+  * *Plans for integration/end-to-end testing*
+    * The evaluator and its test will be done next week
+      * Start debugging with more test cases
+  * Be sure to test for smooth error-handling (as well as expected results working)
+    * Details  error messages will show on the terminal (UI)
+#### Make sure to schedule some time for bug-fixing\!
+### Questions
+  * In the user study, we will find at least one different user, but can we go back to the old ones just to follow up and see if it’s what they envisioned?
+
+## Meeting notes
