@@ -404,5 +404,8 @@ Examples:
 #### Make sure to schedule some time for bug-fixing\!
 ### Questions
   * In the user study, we will find at least one different user, but can we go back to the old ones just to follow up and see if it’s what they envisioned?
+    * Good to take to existing user, but need to find at least one new user
 
 ## Meeting notes
+- Priority on implementation over error handling (for user study)
+- Tests that cover all features  (examples from the proposal) and user study
