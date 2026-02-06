@@ -16,4 +16,6 @@ public enum ComparisonOperator {
     public String getOperation() {
         return operation;
     }
+
+
 }
