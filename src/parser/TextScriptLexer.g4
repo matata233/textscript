@@ -32,7 +32,7 @@ THEN    : 'THEN' -> mode(DEFAULT_MODE);
 // TextScript Types
 NAME   : [A-Za-z][A-Za-z0-9]*;
 NUM    : '-'? [0-9]+;
-STRING : '"' .*? '"';
+STRING : '"' ( '\\' . | ~["\\] )* '"';
 
 // Math Operations
 PLUS   : '+';
