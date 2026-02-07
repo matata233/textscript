@@ -72,7 +72,20 @@ public class FileContext {
 
         text.insert(cursor, s);
         cursor += s.length();
+    }
 
+    // replace string at (cursor, cursor + s.length] with s
+    public void replace(String s) {
+        if (s == null) s = "";
+
+        text.replace(cursor, cursor + s.length(), s);
+        cursor += s.length();
+    }
+
+    // match at cursor
+    public boolean match(String s) {
+        String toMatch = text.substring(cursor, cursor + s.length());
+        return s.equals(toMatch);
     }
 
     // declare name

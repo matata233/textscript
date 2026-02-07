@@ -4,16 +4,13 @@ import ast.Program;
 import ast.conditions.Comparison;
 import ast.conditions.LogicExp;
 import ast.conditions.Match;
-import ast.expressions.Cursor;
-import ast.expressions.Eof;
-import ast.expressions.Exp;
-import ast.expressions.MathOperation;
-import ast.expressions.Name;
+import ast.expressions.*;
 import ast.expressions.Number;
-import ast.expressions.Text;
 import ast.statements.*;
 
 import context.FileContext;
+
+import java.util.List;
 
 public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
@@ -26,7 +23,42 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Comparison
     @Override
     public Object visit(StringBuilder errors, Comparison comparison) {
-        errors.append("comparison not implemented\n");
+        Object left = comparison.getLeft().accept(errors, this);
+        Object right = comparison.getRight().accept(errors, this);
+        ComparisonOperator op = comparison.getComparisonOperator();
+
+        if (left instanceof Integer leftInt && right instanceof Integer rightInt) {
+            switch (op) {
+                case EQ:
+                    return leftInt.equals(rightInt);
+                case LT:
+                    return leftInt < rightInt;
+                case LE:
+                    return leftInt <= rightInt;
+                case GT:
+                    return leftInt > rightInt;
+                case GE:
+                    return leftInt >= rightInt;
+            }
+        }
+
+        else if (left instanceof String leftString && right instanceof String rightString) {
+            if (op.equals(ComparisonOperator.EQ)) {
+                return leftString.equals(rightString);
+            } else {
+                errors.append("Invalid operation \"")
+                        .append(leftString).append("\" ").append(op.getOperation()).append(" \"").append(rightString)
+                        .append("\". Only equality comparison of strings via '").append(ComparisonOperator.EQ.getOperation())
+                        .append("' is supported\n");
+            }
+        }
+
+        else {
+            errors.append("Invalid operation ")
+                    .append(left).append(" ").append(op.getOperation()).append(" ").append(right)
+                    .append(". Mismatched types.\n");
+        }
+
         return null;
 
     }
@@ -35,6 +67,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     @Override
     public Object visit(StringBuilder errors, LogicExp logicExp) {
         errors.append("logicexp not implemented\n");
+        // TODO: Seems redundant to have a LogicExp when MATCH is our only non-comparison condition, right?
         return null;
 
     }
@@ -42,7 +75,17 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Match
     @Override
     public Object visit(StringBuilder errors, Match match) {
-        errors.append("match not implemented\n");
+        Object value = match.getExp().accept(errors, this);
+
+        if (!(value instanceof  String)) {
+            errors.append("MATCH was given argument ").append(value).append(" which is not a string.\n");
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof String;
+            return fileContext.match((String) value);
+        }
+
         return null;
 
     }
@@ -50,24 +93,55 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Cursor
     @Override
     public Object visit(StringBuilder errors, Cursor cursor) {
-        errors.append("cursor not implemented\n");
-        return null;
-
+        return fileContext.getCursor();
     }
 
     // Eof
     @Override
     public Object visit(StringBuilder errors, Eof eof) {
-        errors.append("eof not implemented\n");
-        return null;
-
+        return fileContext.getEof();
     }
 
 
     // MathOperation
     @Override
     public Object visit(StringBuilder errors, MathOperation m) {
-        errors.append("mathoperation not implemented\n");
+        Object left = m.getLeft().accept(errors, this);
+        Object right = m.getRight().accept(errors, this);
+        MathOperator op = m.getOp();
+
+        if (left instanceof Integer leftInt && right instanceof Integer rightInt) {
+            switch (op) {
+                case ADD:
+                    return leftInt + rightInt;
+                case SUBTRACT:
+                    return leftInt - rightInt;
+                case MULTIPLY:
+                    return leftInt * rightInt;
+                case DIVIDE:
+                    return leftInt / rightInt;
+            }
+        }
+
+        else if (left instanceof String leftString && right instanceof String rightString) {
+            if (op.equals(MathOperator.ADD)) {
+                return leftString + rightString;
+            } else {
+                errors.append("Invalid operation \"")
+                        .append(leftString).append("\" ").append(op.getOperation()).append(" \"").append(rightString)
+                        .append("\". Only concatenation of strings via '").append(MathOperator.ADD.getOperation())
+                        .append("' is supported\n");
+            }
+        }
+
+        // So no errors are appended for MathOperation
+        else if ((left instanceof String && right instanceof Number)
+                || (left instanceof Number && right instanceof String)) {
+            errors.append("Invalid operation ")
+                    .append(left).append(" ").append(op.getOperation()).append(" ").append(right)
+                    .append(". Mismatched types.\n");
+        }
+
         return null;
 
     }
@@ -75,39 +149,61 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Name
     @Override
     public Object visit(StringBuilder errors, Name n) {
-        errors.append("name not implemented\n");
+        if(!fileContext.isDeclared(n)) {
+            errors.append("Attempt to use variable ").append(n).append(" that wasn't declared.\n");
+        } else {
+            if(fileContext.get(n) == null) {
+                errors.append("Attempt to use (read) variable ").append(n).append(" that wasn't assigned a value.\n");
+            } else {
+                return fileContext.get(n);
+            }
+        }
         return null;
-
     }
 
     // Number
     @Override
     public Object visit(StringBuilder errors, Number n) {
-        errors.append("number not implemented\n");
-        return null;
-
+        return n.getValue();
     }
 
     // Text
     @Override
     public Object visit(StringBuilder errors, Text t) {
-        errors.append("text not implemented\n");
-        return null;
-
+        return t.getValue();
     }
 
     // Decl
     @Override
     public Object visit(StringBuilder errors, Decl d) {
-        errors.append("decl not implemented\n");
+        Name name = d.getName();
+        if (fileContext.isDeclared(d.getName())) {
+            errors.append("Attempt to redefine variable ").append(name.getText()).append(" that was already defined.\n");
+        }
+
+        fileContext.decl(name);
         return null;
 
     }
 
     // IfThen
+    // TODO: Undefine variables that are defined within local scope once exiting scope.
     @Override
     public Object visit(StringBuilder errors, IfThen i) {
-        errors.append("ifthen not implemented\n");
+        Object condition = i.getCondition().accept(errors, this);
+        List<Statement> statements = i.getStatements();
+
+        if (!(condition instanceof Boolean)) {
+            errors.append("IF was not given a true or false value.\n");
+        }
+
+        if (errors.isEmpty()) {
+            for (Statement s : statements) {
+                s.accept(errors, this);
+                if (!errors.isEmpty()) break;
+            }
+        }
+
         return null;
 
     }
@@ -115,15 +211,34 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Insert
     @Override
     public Object visit(StringBuilder errors, Insert i) {
-        errors.append("insert not implemented\n");
-        return null;
+        Object value = i.getExp().accept(errors, this);
 
+        if (!(value instanceof  String)) {
+            errors.append("INSERT was given argument ").append(value).append(" which is not a string.\n");
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof String;
+            fileContext.insert((String) value);
+        }
+
+        return null;
     }
 
     // JumpTo
     @Override
     public Object visit(StringBuilder errors, JumpTo j) {
-        errors.append("jumpto not implemented\n");
+        Object value = j.getExp().accept(errors, this);
+
+        if (!(value instanceof  Integer)) {
+            errors.append("JUMP TO was given argument ").append(value).append(" which is not an integer.\n");
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof Integer;
+            fileContext.setCursor((Integer) value);
+        }
+
         return null;
 
     }
@@ -131,23 +246,56 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Let
     @Override
     public Object visit(StringBuilder errors, Let l) {
-        errors.append("let not implemented\n");
+        Name name = l.getName();
+        Object exp = l.getExp().accept(errors, this);
+        if (!fileContext.isDeclared(name)) {
+            errors.append("Attempt to assign variable ").append(name.getText()).append(" that wasn't declared.\n");
+        }
+        if (errors.isEmpty()) {
+            fileContext.let(name, exp);
+        }
         return null;
-
     }
 
     // LoopUntil
     @Override
     public Object visit(StringBuilder errors, LoopUntil l) {
-        errors.append("loopuntil not implemented\n");
-        return null;
+        Object condition = l.getCondition().accept(errors, this);
+        List<Statement> statements = l.getStatements();
 
+        if (!(condition instanceof Boolean)) {
+            errors.append("LOOP UNTIL was not given a true or false value.\n");
+        }
+
+        if (errors.isEmpty()) {
+            while (true) {
+                assert condition instanceof Boolean;
+                if ((Boolean) condition) break;
+                for (Statement s : statements) {
+                    s.accept(errors, this);
+                    if (!errors.isEmpty()) break;
+                }
+                condition = l.getCondition().accept(errors, this);
+            }
+        }
+
+        return null;
     }
 
     // Replace
     @Override
     public Object visit(StringBuilder errors, Replace r) {
-        errors.append("replace not implemented\n");
+        Object value = r.getExp().accept(errors, this);
+
+        if (!(value instanceof  String)) {
+            errors.append("REPLACE was given argument ").append(value).append(" which is not a string.\n");
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof String;
+            fileContext.replace((String) value);
+        }
+
         return null;
 
     }
@@ -155,7 +303,6 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     // Program
     @Override
     public Object visit(StringBuilder errors, Program p) {
-
         for (Statement s : p.getStatements()) {
             s.accept(errors, this);
 

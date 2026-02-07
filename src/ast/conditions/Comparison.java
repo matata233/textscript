@@ -19,6 +19,18 @@ public class Comparison extends Condition {
         this.right = right;
     }
 
+    public Exp getLeft() {
+        return left;
+    }
+
+    public Exp getRight() {
+        return right;
+    }
+
+    public ComparisonOperator getComparisonOperator() {
+        return comparisonOperator;
+    }
+
     @Override
     public <C, T> T accept(C context, TextScriptVisitor<C, T> v) {
         return v.visit(context, this);
