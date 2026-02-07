@@ -258,6 +258,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     }
 
     // LoopUntil
+    // TODO: Undefine variables that are defined within local scope once exiting scope.
     @Override
     public Object visit(StringBuilder errors, LoopUntil l) {
         Object condition = l.getCondition().accept(errors, this);
