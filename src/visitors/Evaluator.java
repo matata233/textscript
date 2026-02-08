@@ -187,7 +187,6 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     }
 
     // IfThen
-    // TODO: Undefine variables that are defined within local scope once exiting scope.
     @Override
     public Object visit(StringBuilder errors, IfThen i) {
         Object condition = i.getCondition().accept(errors, this);
@@ -199,6 +198,9 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (errors.isEmpty()) {
             for (Statement s : statements) {
+                if (s.getClass().getName().equals("Decl")) {
+                    errors.append("DECL statements are only allowed at a global scope.\n");
+                }
                 s.accept(errors, this);
                 if (!errors.isEmpty()) break;
             }
@@ -258,7 +260,6 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
     }
 
     // LoopUntil
-    // TODO: Undefine variables that are defined within local scope once exiting scope.
     @Override
     public Object visit(StringBuilder errors, LoopUntil l) {
         Object condition = l.getCondition().accept(errors, this);
@@ -273,6 +274,9 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
+                    if (s.getClass().getName().equals("Decl")) {
+                        errors.append("DECL statements are only allowed at a global scope.\n");
+                    }
                     s.accept(errors, this);
                     if (!errors.isEmpty()) break;
                 }
