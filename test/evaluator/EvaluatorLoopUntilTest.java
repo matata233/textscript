@@ -2,10 +2,8 @@ package evaluator;
 
 import ast.Program;
 import ast.conditions.Comparison;
-import ast.expressions.ComparisonOperator;
-import ast.expressions.MathOperation;
-import ast.expressions.MathOperator;
-import ast.expressions.Name;
+import ast.conditions.Match;
+import ast.expressions.*;
 import ast.expressions.Number;
 import ast.statements.Decl;
 import ast.statements.Let;
@@ -120,7 +118,7 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         );
 
         List<Statement> loopBody = new ArrayList<>();
-        loopBody.add(new ast.statements.Replace(new ast.expressions.Text("dog ")));
+        loopBody.add(new ast.statements.Replace(new ast.expressions.Text("dog")));
 
         MathOperation add = new MathOperation(i, new Number(1), MathOperator.ADD);
         loopBody.add(new Let(i, add));
@@ -211,6 +209,38 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
 
         assertEquals("Cursor should auto-advance to the start of 'Target'",
                 6, context.getCursor());
+    }
+
+    @Test
+    public void testLoop_ScanToEndNoMatches() {
+        // DECL i
+        // LET i, 0
+        // LOOP UNTIL MATCH "cat"
+        //     LET i, i + 1
+        // END LOOP
+
+        this.context = new FileContext("dog dog bird cow");
+        this.evaluator = new Evaluator(context);
+
+        Name i = new Name("i");
+        Decl decl_i = new Decl(i);
+        Let let_i = new Let(i, new Number(0));
+        Match matchCat = new Match(new Text("cat"));
+
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(new Let(i, new MathOperation(i, new Number(1), MathOperator.ADD)));
+        LoopUntil loopUntil = new LoopUntil(matchCat, loopBody);
+
+        List<Statement> statements = new ArrayList<>();
+        statements.add(decl_i);
+        statements.add(let_i);
+        statements.add(loopUntil);
+
+        Program program = new Program(statements);
+        program.accept(errors, this.evaluator);
+
+        assertEquals("Cursor should advance to EOF",
+                this.context.getEof(), this.context.getCursor());
     }
 
     // TODO: should we add a maximum attempt on loop for infinite loop?
