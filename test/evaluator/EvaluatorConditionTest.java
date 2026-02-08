@@ -82,7 +82,6 @@ public class EvaluatorConditionTest extends EvaluatorTest {
 
         Object result = matchNode.accept(errors, evaluator);
 
-        // TODO: should we do error or false in this case?
         assertEquals(false, result);
         assertTrue(errors.isEmpty());
     }

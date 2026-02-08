@@ -84,6 +84,7 @@ public class FileContext {
 
     // match at cursor
     public boolean match(String s) {
+        if (cursor + s.length() > getEof()) return false;
         String toMatch = text.substring(cursor, cursor + s.length());
         return s.equals(toMatch);
     }
