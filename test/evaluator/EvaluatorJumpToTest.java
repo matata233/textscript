@@ -123,4 +123,21 @@ public class EvaluatorJumpToTest extends EvaluatorTest {
 
         //TODO
     }
+
+    @Test
+    public void testJumpTo_Negative() {
+        JumpTo jump = new JumpTo(new Number(-1));
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(jump);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertFalse("Should report error for out of bounds jump",errors.isEmpty());
+        assertEquals(0, context.getCursor());
+        //TODO
+        //should we do something about Jump to negative value?
+    }
+
 }

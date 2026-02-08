@@ -86,4 +86,46 @@ public class EvaluatorDeclTest extends EvaluatorTest {
                 evaluator.getFileContext().isDeclared(new Name("X")));
         assertNoErrors();
     }
+
+
+
+    // Duplicate DECL should not clear an existing value.
+    @Test
+    public void testDecl_DuplicateDoesNotResetValue() {
+
+        Name x = new Name("x");
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(new Decl(x));
+        stmts.add(new ast.statements.Let(x, new ast.expressions.Number(7)));
+        stmts.add(new Decl(x));
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertFalse(errors.isEmpty());
+        assertTrue(this.evaluator.getFileContext().isDeclared(x));
+        assertEquals(Integer.valueOf(7), this.evaluator.getFileContext().get(x));
+    }
+
+    // After an error, later statements should not run.
+    @Test
+    public void testDecl_ErrorStopsLaterStatements() {
+
+        Name x = new Name("x");
+        Name y = new Name("y");
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(new Decl(x));
+        stmts.add(new Decl(x));
+        stmts.add(new Decl(y));
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertFalse(errors.isEmpty());
+        assertFalse(this.evaluator.getFileContext().isDeclared(y));
+    }
+
+
 }

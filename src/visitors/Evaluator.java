@@ -119,6 +119,11 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
                 case MULTIPLY:
                     return leftInt * rightInt;
                 case DIVIDE:
+                    if (rightInt == 0) {
+                        errors.append("Invalid operation, division by zero.\n");
+                        return null;
+                    }
+
                     return leftInt / rightInt;
             }
         }
