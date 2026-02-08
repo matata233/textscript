@@ -2,10 +2,8 @@ package evaluator;
 
 import ast.Program;
 import ast.conditions.Comparison;
-import ast.expressions.ComparisonOperator;
-import ast.expressions.MathOperation;
-import ast.expressions.MathOperator;
-import ast.expressions.Name;
+import ast.conditions.Match;
+import ast.expressions.*;
 import ast.expressions.Number;
 import ast.statements.Decl;
 import ast.statements.Let;
@@ -61,12 +59,13 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
+        assertNoErrors();
         assertEquals("Loop should run 3 times, ending with i=3",
                 3, evaluator.getFileContext().get(i));
     }
 
     @Test
-    public void testLoop_FalseCondition_NeverRuns() {
+    public void testLoop_ConditionMet_NeverRuns() {
         // Condition is false initially
         // DECL i; LET i, 10;
         // LOOP UNTIL i = 10  (End condition met)
@@ -94,6 +93,7 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
+        assertNoErrors();
         assertEquals("Loop body should be skipped entirely",
                 10, evaluator.getFileContext().get(i));
     }
@@ -120,7 +120,7 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         );
 
         List<Statement> loopBody = new ArrayList<>();
-        loopBody.add(new ast.statements.Replace(new ast.expressions.Text("dog ")));
+        loopBody.add(new ast.statements.Replace(new ast.expressions.Text("dog")));
 
         MathOperation add = new MathOperation(i, new Number(1), MathOperator.ADD);
         loopBody.add(new Let(i, add));
@@ -135,6 +135,7 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
+        assertNoErrors();
         assertEquals("Should replace first 3 cats",
                 "dog dog dog cat", context.getText());
     }
@@ -150,6 +151,9 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         //    END LOOP
         //    i++
         // END LOOP
+
+        this.context = new FileContext("A long enough file for the loops to not break.");
+        this.evaluator = new Evaluator(context);
 
         Name i = new Name("i");
         Name j = new Name("j");
@@ -187,6 +191,7 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
+        assertNoErrors();
         assertEquals("Total inner loop executions should be 4",
                 4, evaluator.getFileContext().get(total));
     }
@@ -209,44 +214,84 @@ public class EvaluatorLoopUntilTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
+        assertNoErrors();
         assertEquals("Cursor should auto-advance to the start of 'Target'",
                 6, context.getCursor());
     }
 
-    // TODO: should we add a maximum attempt on loop for infinite loop?
-//    @Test
-//    public void testLoop_InfiniteLoopSafety() {
-//        // Infinite Loop
-//        // DECL i; LET i, 0;
-//        // LOOP UNTIL 1 = 1  (Always True)
-//        //    LET i, i + 1
-//        // END LOOP
-//
-//        Name i = new Name("i");
-//
-//        Comparison condition = new Comparison(
-//                new Number(1),
-//                ComparisonOperator.EQ,
-//                new Number(1)
-//        );
-//
-//        MathOperation add = new MathOperation(i, new Number(1), MathOperator.ADD);
-//        List<Statement> loopBody = new ArrayList<>();
-//        loopBody.add(new Let(i, add));
-//
-//        LoopUntil loop = new LoopUntil(condition, loopBody);
-//
-//        List<Statement> stmts = new ArrayList<>();
-//        stmts.add(new Decl(i));
-//        stmts.add(new Let(i, new Number(0)));
-//        stmts.add(loop);
-//
-//        Program program = new Program(stmts);
-//        program.accept(errors, this.evaluator);
-//
-//        assertFalse("Should report error for infinite loop", errors.isEmpty());
-//        // TODO
-//    }
+    @Test
+    public void testLoop_ScanToEndNoMatches() {
+        // DECL i
+        // LET i, 0
+        // LOOP UNTIL MATCH "cat"
+        //     LET i, i + 1
+        // END LOOP
+
+        this.context = new FileContext("dog dog bird cow");
+        this.evaluator = new Evaluator(context);
+
+        Name i = new Name("i");
+        Decl decl_i = new Decl(i);
+        Let let_i = new Let(i, new Number(0));
+        Match matchCat = new Match(new Text("cat"));
+
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(new Let(i, new MathOperation(i, new Number(1), MathOperator.ADD)));
+        LoopUntil loopUntil = new LoopUntil(matchCat, loopBody);
+
+        List<Statement> statements = new ArrayList<>();
+        statements.add(decl_i);
+        statements.add(let_i);
+        statements.add(loopUntil);
+
+        Program program = new Program(statements);
+        program.accept(errors, this.evaluator);
+
+        assertNoErrors();
+        assertEquals("Cursor should advance to EOF",
+                this.context.getEof(), this.context.getCursor());
+    }
+
+    @Test
+    public void testLoop_ConditionNeverTrue() {
+        // Cursor advances by 1 each loop, should exit loop at cursor = EOF
+        // DECL i
+        // LET i, 0
+        // LOOP UNTIL 1 = 2  (Never true, never breaks loop)
+        //    LET i, i + 1
+        // END LOOP
+
+        this.context = new FileContext("oaiwdjaofhawoidjoaw");
+        this.evaluator = new Evaluator(context);
+
+        Name i = new Name("i");
+
+        Comparison condition = new Comparison(
+                new Number(1),
+                ComparisonOperator.EQ,
+                new Number(2)
+        );
+
+        MathOperation add = new MathOperation(i, new Number(1), MathOperator.ADD);
+        List<Statement> loopBody = new ArrayList<>();
+        loopBody.add(new Let(i, add));
+
+        LoopUntil loop = new LoopUntil(condition, loopBody);
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(new Decl(i));
+        stmts.add(new Let(i, new Number(0)));
+        stmts.add(loop);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertNoErrors();
+        assertEquals("Cursor should continue to advance until EOF",
+                this.context.getEof(), this.context.getCursor());
+        assertEquals("i should continue to increment until it equals EOF",
+                this.context.getEof(), this.context.get(i));
+    }
 
 
 }

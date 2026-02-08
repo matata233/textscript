@@ -273,13 +273,14 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
         }
 
         if (errors.isEmpty()) {
-            while (true) {
+            while (fileContext.getCursor() + 1 <= fileContext.getEof()) {
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
                     s.accept(errors, this);
                     if (!errors.isEmpty()) break;
                 }
+                fileContext.setCursor(fileContext.getCursor() + 1);
                 condition = l.getCondition().accept(errors, this);
             }
         }
