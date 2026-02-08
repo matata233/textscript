@@ -135,8 +135,8 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
         }
 
         // So no errors are appended for MathOperation
-        else if ((left instanceof String && right instanceof Number)
-                || (left instanceof Number && right instanceof String)) {
+        else if ((left instanceof String && right instanceof Integer)
+                || (left instanceof Integer && right instanceof String)) {
             errors.append("Invalid operation ")
                     .append(left).append(" ").append(op.getOperation()).append(" ").append(right)
                     .append(". Mismatched types.\n");
@@ -194,6 +194,8 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (!(condition instanceof Boolean)) {
             errors.append("IF was not given a true or false value.\n");
+        } else if (!(boolean) condition) {
+           return null;
         }
 
         if (errors.isEmpty()) {
@@ -234,6 +236,8 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (!(value instanceof  Integer)) {
             errors.append("JUMP TO was given argument ").append(value).append(" which is not an integer.\n");
+        } else if ((Integer) value > fileContext.getEof()) {
+            errors.append("JUMP TO was given argument ").append(value).append(" which is out of bounds.\n");
         }
 
         if (errors.isEmpty()) {
@@ -270,7 +274,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
         }
 
         if (errors.isEmpty()) {
-            while (true) {
+            while (fileContext.getCursor() + 1 <= fileContext.getEof()) {
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
@@ -280,6 +284,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
                     s.accept(errors, this);
                     if (!errors.isEmpty()) break;
                 }
+                fileContext.setCursor(fileContext.getCursor() + 1);
                 condition = l.getCondition().accept(errors, this);
             }
         }
