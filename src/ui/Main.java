@@ -11,6 +11,7 @@ import visitors.Evaluator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Main {
@@ -26,16 +27,18 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         Scanner s = new Scanner(System.in);
-        System.out.println("Code file path (.txtscrpt):");
+        System.out.println("Code file path (Default: input.txtscrpt):");
         String code = s.nextLine();
+        if (code.isEmpty()) code = "input.txtscrpt";
 
         if (!code.endsWith(".txtscrpt") || !Files.exists(Path.of(code))) {
             System.err.println("Error: Code file must exist and be type .txtscrpt");
             System.exit(1);
         }
 
-        System.out.println("Target file path (.txt):");
+        System.out.println("Target file path (Default: target.txt):");
         String target = s.nextLine();
+        if (target.isEmpty()) target = "target.txt";
 
         Path targetPath = Path.of(target);
 
