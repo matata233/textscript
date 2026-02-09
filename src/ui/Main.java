@@ -46,7 +46,7 @@ public class Main {
 
         TextScriptLexer lexer = new TextScriptLexer(CharStreams.fromFileName(code));
         lexer.reset();
-        lexer.removeErrorListeners();;
+        lexer.removeErrorListeners();
         lexer.addErrorListener(ThrowingErrorListener.INSTANCE);
         TokenStream tokens = null;
         
@@ -60,7 +60,7 @@ public class Main {
         System.out.println("Done tokenizing");
 
         TextScriptParser parser = new TextScriptParser(tokens);
-        parser.removeErrorListeners();;
+        parser.removeErrorListeners();
         parser.addErrorListener(ThrowingErrorListener.INSTANCE);
         
         Node parsedProgram = null;
