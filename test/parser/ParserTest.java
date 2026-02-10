@@ -77,7 +77,7 @@ public class ParserTest {
 
         Program actualAst = parseToAST(input);
         JumpTo jump = new JumpTo(new Eof());
-        Insert insertNewline = new Insert(new Text("\\n"));
+        Insert insertNewline = new Insert(new Text("\n"));
         Insert insertGoodbye = new Insert(new Text("Goodbye!"));
         List<Statement> statements = new ArrayList<>();
         statements.add(jump);
@@ -104,7 +104,7 @@ public class ParserTest {
         Match matchCat = new Match(new Text("CAT"));
         List<Statement> loopBody = new ArrayList<>();
         LoopUntil loopStmt = new LoopUntil(matchCat, loopBody);
-        Insert insertNewline = new Insert(new Text("\\n"));
+        Insert insertNewline = new Insert(new Text("\n"));
         List<Statement> ifBody = new ArrayList<>();
         ifBody.add(insertNewline);
         IfThen ifStmt = new IfThen(new Match(new Text("CAT")), ifBody);
@@ -266,7 +266,7 @@ public class ParserTest {
                 ComparisonOperator.EQ,
                 new Number(3)
         );
-        Insert insertNewline = new Insert(new Text("\\n"));
+        Insert insertNewline = new Insert(new Text("\n"));
         Let letCountReset = new Let(new Name("count"), new Number(0));
         List<Statement> ifBody2 = new ArrayList<>();
         ifBody2.add(insertNewline);
@@ -332,8 +332,8 @@ public class ParserTest {
         System.out.println(tree.toStringTree(new TextScriptParser(null)));
 
         Program actualAst = parseToAST(input);
-        Let letX = new Let(new Name("x"), new Text("he said \\\"hello\\\"."));
-        Let letY = new Let(new Name("y"), new Text("/\\\""));
+        Let letX = new Let(new Name("x"), new Text("he said \"hello\"."));
+        Let letY = new Let(new Name("y"), new Text("/\""));
         List<Statement> statements = new ArrayList<>();
         statements.add(new Decl(new Name("x")));
         statements.add(letX);

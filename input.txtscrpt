@@ -1,0 +1,3 @@
+JUMP TO EOF
+INSERT "\n"
+INSERT "Goodbye!"
