@@ -96,6 +96,12 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
             String rawText = ctx.STRING().getText();
             // remove the quotation
             String cleanText = rawText.substring(1, rawText.length() - 1);
+            // handle escape char
+            cleanText = cleanText.replace("\\n", "\n")  // specific replace for newline
+                                 .replace("\\t", "\t")  // tabs
+                                 .replace("\\\"", "\"") // escaped double quotes
+                                 .replace("\\\\", "\\") // escaped backslashes
+                                 .replace("\\\'", "\'"); // escaped single quotes
             return new Text(cleanText);
         }
         else if (ctx.NUM() != null) {
