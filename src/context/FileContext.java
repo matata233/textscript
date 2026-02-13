@@ -83,11 +83,10 @@ public class FileContext {
     }
 
     // delete n characters at [cursor, cursor + n]
+    // n >= 0 is required before this is called.
+    // cursor + n is required to be <= EOF before this is called.
     public void delete(int n) {
-        n = Math.max(n, 0);
-        int end = Math.min(cursor + n, getEof());
-
-        text.delete(cursor, end);
+        text.delete(cursor, cursor + n);
     }
 
     // match at cursor

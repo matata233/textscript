@@ -321,6 +321,14 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (!(value instanceof Integer)) {
             errors.append("DELETE was given argument ").append(value).append(" which is not a number.\n");
+        } else {
+            int i = (Integer) value;
+            if (i < 0) {
+                errors.append("DELETE was given number ").append(i).append(" which is negative.\n");
+            } else if (fileContext.getCursor() + i > fileContext.getEof()) {
+                errors.append("DELETE was given number ").append(i).append(" which is out of bounds: cursor pos + ")
+                        .append(i).append("> EOF");
+            }
         }
 
         if (errors.isEmpty()) {

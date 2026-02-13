@@ -1,9 +1,8 @@
 package evaluator;
 
 import ast.Program;
-import ast.expressions.Name;
+import ast.expressions.*;
 import ast.expressions.Number;
-import ast.expressions.Text;
 import ast.statements.*;
 import context.FileContext;
 import org.junit.Before;
@@ -27,7 +26,7 @@ public class EvaluatorDeleteTest extends EvaluatorTest {
     }
 
     @Test
-    public void testDeleteNothing() {
+    public void testDelete_Nothing() {
         // DELETE 0
 
         Delete delete = new Delete(new Number(0));
@@ -40,13 +39,14 @@ public class EvaluatorDeleteTest extends EvaluatorTest {
 
         assertEquals("World", context.getText());
         assertEquals("File length should stay the same.", 5, context.getText().length());
+        assertNoErrors();
     }
 
     @Test
-    public void testDeleteNegative() {
-        // DELETE -5    (should delete 0)
+    public void testDelete_Negative() {
+        // DELETE -1   -> throws error
 
-        Delete delete = new Delete(new Number(-5));
+        Delete delete = new Delete(new Number(-1));
 
         List<Statement> stmts = new ArrayList<>();
         stmts.add(delete);
@@ -54,12 +54,12 @@ public class EvaluatorDeleteTest extends EvaluatorTest {
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
-        assertEquals("World", context.getText());
-        assertEquals("File length should stay the same.", 5, context.getText().length());
+        assertFalse("Should report error when given negative number.", errors.isEmpty());
+        assertEquals("File has not been modified.", "World", context.getText());
     }
 
     @Test
-    public void testDeleteMany() {
+    public void testDelete_Many() {
         // DELETE 3
 
         Delete delete = new Delete(new Number(3));
@@ -72,13 +72,14 @@ public class EvaluatorDeleteTest extends EvaluatorTest {
 
         assertEquals("ld", context.getText());
         assertEquals("File length should be 3 less.", 2, context.getText().length());
+        assertNoErrors();
     }
 
     @Test
-    public void testDeleteTooMany() {
-        // DELETE 100  (should delete up to EOF)
+    public void testDelete_All() {
+        // DELETE EOF       (ie delete all characters, since eof = length)
 
-        Delete delete = new Delete(new Number(100));
+        Delete delete = new Delete(new Number(context.getEof()));
 
         List<Statement> stmts = new ArrayList<>();
         stmts.add(delete);
@@ -88,102 +89,127 @@ public class EvaluatorDeleteTest extends EvaluatorTest {
 
         assertEquals("", context.getText());
         assertEquals("File length should be 0.", 0, context.getText().length());
-    }
-
-    @Test
-    public void testDeleteFromVariable() {
-        // DECL x; LET x, 3; DELETE x
-        // DELETE x
-
-        Name x = new Name("x");
-        Insert insert = new Insert(x);
-
-        List<Statement> stmts = new ArrayList<>();
-        stmts.add(new Decl(x));
-        stmts.add(new Let(x, new Text("Hello ")));
-        stmts.add(insert);
-
-        Program program = new Program(stmts);
-        program.accept(errors, this.evaluator);
-
-        assertEquals("Hello World", context.getText());
         assertNoErrors();
     }
 
     @Test
-    public void testInsert_InMiddle() {
-        // Insert in the middle
-        // Context: "AB" -> Cursor to 1 -> INSERT "C" -> Expect "ACB"
+    public void testDelete_TooMany() {
+        // DELETE EOF + 1  -> throws error
 
-        this.context = new FileContext("AB");
+        Delete delete = new Delete(new Number(context.getEof() + 1));
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(delete);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertFalse("Should report error when given number that is out of bounds.", errors.isEmpty());
+        assertEquals("File has not been modified.", "World", context.getText());
+    }
+
+    @Test
+    public void testDelete_MathOperation() {
+        // DELETE 10 * 2 - 18     (deletes 2)
+
+        MathOperation tenTimesTwo = new MathOperation(new Number(10), new Number(2), MathOperator.MULTIPLY);
+        MathOperation minusEighteen = new MathOperation(tenTimesTwo, new Number(18), MathOperator.SUBTRACT);
+
+        Delete delete = new Delete(minusEighteen);
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(delete);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertEquals("rld", context.getText());
+        assertEquals("File length should be 3.", 3, context.getText().length());
+        assertNoErrors();
+    }
+
+    @Test
+    public void testDelete_FromVariable() {
+        // DECL x; LET x, 3; DELETE x
+        // DELETE x
+
+        Name x = new Name("x");
+        Delete delete = new Delete(x);
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(new Decl(x));
+        stmts.add(new Let(x, new Number(1)));
+        stmts.add(delete);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
+
+        assertEquals("orld", context.getText());
+        assertNoErrors();
+    }
+
+    @Test
+    public void testDelete_FromMiddle() {
+        // Delete in the middle
+        // Context: "ABCDEFG" -> Cursor to 2 -> DELETE 3 -> Expect "ABFG"
+
+        this.context = new FileContext("ABCDEFG");
         this.evaluator = new Evaluator(context);
 
-        context.setCursor(1);
+        context.setCursor(2);
 
-        Insert insert = new Insert(new Text("C"));
+        Delete delete = new Delete(new Number(3));
         List<Statement> stmts = new ArrayList<>();
-        stmts.add(insert);
+        stmts.add(delete);
 
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
-        assertEquals("ACB", context.getText());
-        assertEquals("Cursor should be after C (index 2)", 2, context.getCursor());
+        assertEquals("ABFG", context.getText());
+        assertNoErrors();
     }
 
     @Test
-    public void testInsert_FailOnNonString() {
-        // INSERT 123 (Number)
-        // This should fail because INSERT requires a String.
+    public void testInsert_FailOnNonNumber() {
+        // DELETE "12" (String)
 
-        Insert insert = new Insert((new Number(123)));
+        Delete delete = new Delete(new Text("12"));
 
         List<Statement> stmts = new ArrayList<>();
-        stmts.add(insert);
+        stmts.add(delete);
 
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
-        assertFalse("Should report error for non-string insertion", errors.isEmpty());
-        // TODO
+        assertFalse("Should report error when given non-number argument", errors.isEmpty());
     }
 
     @Test
-    public void testInsert_AppendAtEOF() {
-        // Cursor at end, INSERT "!"
-        // Context: "Hi" (Length 2) -> Cursor 2 -> INSERT "!" -> "Hi!"
+    public void testDelete_DeleteNewInsertion() {
+        // context: "Hi"
+        // Cursor = EOF -> INSERT " Friend!" -> cursor = 2 -> DELETE 7
+        // final: "Hi!"
 
         this.context = new FileContext("Hi");
         this.evaluator = new Evaluator(context);
-        context.setCursor(2);
+        context.setCursor(context.getEof());
 
-        Insert insert = new Insert(new Text("!"));
         List<Statement> stmts = new ArrayList<>();
+
+        Insert insert = new Insert(new Text(" Friend!"));
         stmts.add(insert);
+
+        JumpTo jumpTo = new JumpTo(new Number(2));
+        stmts.add(jumpTo);
+
+        Delete delete = new Delete(new Number(7));
+        stmts.add(delete);
 
         Program program = new Program(stmts);
         program.accept(errors, this.evaluator);
 
         assertEquals("Hi!", context.getText());
-        assertEquals("Cursor should be at new end (3)", 3, context.getCursor());
-    }
-
-    @Test
-    public void testInsert_EmptyString() {
-        // INSERT "" (Empty String)
-        // Initial: "World" (Cursor 0)
-        // Expect: Text remains "World", Cursor remains 0.
-
-        Insert insert = new Insert(new Text(""));
-
-        List<Statement> stmts = new ArrayList<>();
-        stmts.add(insert);
-
-        Program program = new Program(stmts);
-        program.accept(errors, this.evaluator);
-
-        assertEquals("Text should be unchanged", "World", context.getText());
-        assertEquals("Cursor should not move (length 0)", 0, context.getCursor());
+        assertEquals("Cursor should not move", 2, context.getCursor());
         assertNoErrors();
     }
 }
