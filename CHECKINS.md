@@ -4,6 +4,7 @@
 - [Check-In #2](#check-in-2)
 - [Check-In #3](#check-in-3)
 - [Check-In #4](#check-in-4)
+- [Check-In #5](#check-in-5)
 
 # **CHECK-IN #1**
 
@@ -409,3 +410,79 @@ Examples:
 ## Meeting notes
 - Priority on implementation over error handling (for user study)
 - Tests that cover all features  (examples from the proposal) and user study
+
+# **CHECK-IN #5**
+## Status of user study
+### If you've done it, what were the findings? Did it go smoothly?
+
+  * It went smoothly; the user solved the task mostly independently, requiring only minor guidance on cursor manipulation. The user found the syntax natural and encountered no major syntax issues. The user identified and resolved a logic issue with the **REPLACE** command on their own.
+  * Most confusion was semantic rather than syntactic, mainly around what REPLACE does to surrounding text and how cursor movement interacts with edits.
+
+### What are the key elements of feedback you've learned from it?
+
+  * The user felt the current method of using **REPLACE** combined with **INSERT** to remove text felt "hacky." They expected a dedicated **DELETE** capability.
+  * They also expected REPLACE to behave like standard substitution, so we should highlight its behavior more clearly in the syntax documentation.
+
+## Are there any last changes to your design, implementation or tests?
+
+  * Based on the feedback that the current workaround is unintuitive, the primary change should be implementing a dedicated **DELETE** command to separate deletion from replacement
+
+### What will these improvements enable?
+
+* Adding **DELETE** will make the language feel less "hacky" and align with standard user expectations for text editing.
+* It also makes scripts easier to read and reduces accidental overwrites when users try to express simple deletions.
+
+## Plans for final video (possible draft version).
+### Who is responsible for the rest?
+
+* Create scripts, screenshot together and have a dedicated teammate do the recording.
+
+### Make sure to check it for length, working sound etc.
+
+## Planned timeline for the remaining days.
+
+### What is there left to do?
+
+- Implement DELETE
+- Review and Update project proposal
+- Add more tests with the new keyword DELETE
+- Add more edge cases
+- Double check if negative cases report errors correctly (also trace-able)
+- Scripts, screenshot, slides if needed
+- recording
+
+## User Study
+### Intro for tester
+
+This domain specific language (DSL) is meant to be a language that allows someone to edit text files programmatically. For example, if you downloaded a bunch of text files from a database and you need to reformat them in a specific way, you can use our DSL to write a reusable script to reformat them as you like.
+
+[**Syntax documentation with examples**](https://docs.google.com/document/d/1oFAtihccvR0gb3VM-dQjOCW9xDVdR89SK-EJw5jD0ww/edit?usp=sharing)
+
+### Task:
+
+Below is a "Shopping List" file. Your job is to write a script that converts the raw list items (starting with \-) into HTML list tags (\<li\>...\</li\>).
+
+| Before                                                   | After |
+|:---------------------------------------------------------| :---- |
+| Shopping List: <br/>\- Apples <br/>\- Bananas <br/>\- Milk <br/>End of list. | Shopping List: <br/>\<li\>Apples\</li\> <br/>\<li\>Bananas\</li\> <br/>\<li\>Milk\</li\> <br/>End of list. |
+
+**Instructions:**
+
+* Read the provided Syntax Documentation (Pay close attention to how INSERT and REPLACE work\!).
+* Write a script to transform the Input into the Target Output.
+* Run your script. If it doesn't look right, try to debug it\!
+
+**Hint: There are multiple ways to solve this. If one approach deletes too much text, try combining different commands\!**
+
+—--------------------------------------------------
+
+Follow-up questions after the task:
+
+1. Do you feel this task is hard, easy, or in between to you?
+2. Do you find the error messages are easy to understand and trace the error, helpful to debug? (If the user encounters any errors)
+3. When you used REPLACE for the first time, did it behave how you expected? If not, what did you expect it to do?
+4. Did you encounter any issues where text disappeared or looked wrong? How did you fix it?
+
+## Meeting notes
+
+- TBA
