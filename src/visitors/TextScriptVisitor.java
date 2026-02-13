@@ -17,6 +17,7 @@ public interface TextScriptVisitor<C,T> {
     T visit(C context, Let l);
     T visit(C context, Insert i);
     T visit(C context, Replace r);
+    T visit(C context, Delete d);
     T visit(C context, JumpTo j);
     T visit(C context, IfThen i);
     T visit(C context, LoopUntil l);

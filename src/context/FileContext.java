@@ -82,6 +82,14 @@ public class FileContext {
         cursor += s.length();
     }
 
+    // delete n characters at [cursor, cursor + n]
+    public void delete(int n) {
+        n = Math.max(n, 0);
+        int end = Math.min(cursor + n, getEof());
+
+        text.delete(cursor, end);
+    }
+
     // match at cursor
     public boolean match(String s) {
         if (cursor + s.length() > getEof()) return false;

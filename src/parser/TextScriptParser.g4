@@ -3,7 +3,7 @@ options { tokenVocab=TextScriptLexer; }
 
 program   : statement* EOF;
 
-statement : empty| declare | assign | insert | replace | jump_to
+statement : empty| declare | assign | insert | replace | delete | jump_to
           | if_stmt | loop_stmt;
 
 // basic keyword
@@ -12,6 +12,7 @@ declare   : DECL name NEWLINE;
 assign    : LET name COMMA exp NEWLINE;
 insert    : INSERT exp NEWLINE;
 replace   : REPLACE exp NEWLINE;
+delete    : DELETE exp NEWLINE;
 jump_to   : JUMP_TO exp NEWLINE;
 
 // controlflow

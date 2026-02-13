@@ -315,6 +315,22 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
     }
 
+    @Override
+    public Object visit(StringBuilder errors, Delete d) {
+        Object value = d.getExp().accept(errors, this);
+
+        if (!(value instanceof Integer)) {
+            errors.append("DELETE was given argument ").append(value).append(" which is not a number.\n");
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof Integer;
+            fileContext.delete((Integer) value);
+        }
+
+        return null;
+    }
+
     // Program
     @Override
     public Object visit(StringBuilder errors, Program p) {

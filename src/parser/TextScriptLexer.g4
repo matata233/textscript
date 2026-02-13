@@ -8,6 +8,7 @@ DECL            : 'DECL' [ \t]+ -> mode(EXP_MODE);
 LET             : 'LET' [ \t]+ -> mode(EXP_MODE);
 INSERT          : 'INSERT' [ \t]+ -> mode(EXP_MODE);
 REPLACE         : 'REPLACE' [ \t]+ -> mode(EXP_MODE);
+DELETE          : 'DELETE' [ \t]+ -> mode(EXP_MODE);
 JUMP_TO         : 'JUMP' [ \t]+ 'TO' -> mode(EXP_MODE);
 IF              : 'IF' [ \t]+ -> mode(EXP_MODE);
 LOOP_UNTIL      : 'LOOP' [ \t]+ 'UNTIL' -> mode(EXP_MODE);
