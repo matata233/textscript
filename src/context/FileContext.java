@@ -26,7 +26,7 @@ public class FileContext {
 
     // initial file
     public FileContext(String initialText) {
-        this.text = new StringBuilder(initialText);
+        this.text = new StringBuilder(initialText.replace("\r\n", "\n"));
         this.cursor = 0;
         this.env = new HashMap<>();
 

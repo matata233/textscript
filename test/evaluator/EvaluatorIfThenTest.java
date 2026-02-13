@@ -4,6 +4,7 @@ import ast.Program;
 import ast.conditions.Comparison;
 import ast.conditions.LogicExp;
 import ast.conditions.Match;
+import ast.expressions.ComparisonOperator;
 import ast.expressions.Text;
 import ast.expressions.Number;
 import ast.expressions.Name;
@@ -169,5 +170,19 @@ public class EvaluatorIfThenTest extends EvaluatorTest {
 
         assertFalse("Should report error for non-boolean IF condition", errors.isEmpty());
         // TODO
+    }
+
+    @Test
+    public void testIf_withoutStatement(){
+        // empty if block
+        List<Statement> ifBlock = new ArrayList<>();
+
+        IfThen ifNode = new IfThen(new Comparison(new Number(1), ComparisonOperator.EQ, new Number(1)), ifBlock);
+
+        List<Statement> stmts = new ArrayList<>();
+        stmts.add(ifNode);
+
+        Program program = new Program(stmts);
+        program.accept(errors, this.evaluator);
     }
 }
