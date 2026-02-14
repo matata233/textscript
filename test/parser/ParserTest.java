@@ -355,7 +355,7 @@ public class ParserTest {
             parseScript(input);
             fail();
         } catch (Exception e) {
-            assertEquals("mismatched input 'DECLx' expecting {<EOF>, DECL, LET, INSERT, REPLACE, JUMP_TO, IF, LOOP_UNTIL, STMT_NEWLINE}", e.getMessage());
+            assertEquals("mismatched input 'DECLx' expecting {<EOF>, DECL, LET, INSERT, REPLACE, DELETE, JUMP_TO, IF, LOOP_UNTIL, STMT_NEWLINE}", e.getMessage());
         }
     }
 
