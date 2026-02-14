@@ -85,6 +85,7 @@ public class FileContext {
     // delete n characters at [cursor, cursor + n]
     // n >= 0 is required before this is called.
     // cursor + n is required to be <= EOF before this is called.
+    // i.e. restriction on n to be checked in Evaluator before deleting.
     public void delete(int n) {
         text.delete(cursor, cursor + n);
     }

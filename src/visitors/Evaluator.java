@@ -241,7 +241,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (!(value instanceof  Integer)) {
             errors.append("JUMP TO was given argument ").append(value).append(" which is not an integer.\n");
-        } else if ((Integer) value > fileContext.getEof()) {
+        } else if ((Integer) value < 0 || (Integer) value > fileContext.getEof()) {
             errors.append("JUMP TO was given argument ").append(value).append(" which is out of bounds.\n");
         }
 
