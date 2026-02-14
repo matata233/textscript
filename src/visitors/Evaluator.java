@@ -280,7 +280,6 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (errors.isEmpty()) {
             while (fileContext.getCursor() + 1 <= fileContext.getEof()) {
-                System.out.println(fileContext.getCursor() + " " + fileContext.getEof());
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
