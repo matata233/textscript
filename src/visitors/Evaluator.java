@@ -283,14 +283,17 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
-                    if (s.getClass().getName().equals("Decl")) {
+                    if (s instanceof Decl) {
                         errors.append("DECL statements are only allowed at a global scope.\n");
+                        // NOT execute the bad statement!
+                        break;
                     }
                     s.accept(errors, this);
                     if (!errors.isEmpty()) break;
                 }
                 fileContext.setCursor(fileContext.getCursor() + 1);
                 condition = l.getCondition().accept(errors, this);
+                if (!errors.isEmpty()) break; // also break the outer loop when error occur in statement
             }
         }
 

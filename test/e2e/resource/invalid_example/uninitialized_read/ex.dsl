@@ -1,0 +1,2 @@
+DECL x
+INSERT x

@@ -1,0 +1,3 @@
+IF MATCH 123 THEN
+   INSERT "fail"
+END IF

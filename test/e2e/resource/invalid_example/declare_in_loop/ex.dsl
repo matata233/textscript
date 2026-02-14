@@ -1,0 +1,4 @@
+LOOP UNTIL MATCH "end"
+    DECL i
+    LET i, 1
+END LOOP

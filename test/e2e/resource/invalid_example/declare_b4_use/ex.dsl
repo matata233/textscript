@@ -1,0 +1,3 @@
+INSERT "Hello"
+LET x, 5
+INSERT x
