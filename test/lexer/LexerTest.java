@@ -331,5 +331,61 @@ public class LexerTest {
         assertEquals(TextScriptLexer.END_LOOP, tokens.get(i++).getType());
     }
 
-    // TODO: fail cases
+    // test variable name and reserved keywords
+    private void checkToken(String input, int expectedTokenType) {
+        List<? extends Token> tokens = getTokens(input);
+        assertEquals("Setup failed: First token must be DECL",
+                TextScriptLexer.DECL, tokens.get(0).getType());
+        Token actualToken = tokens.get(1);
+        String tokenName = TextScriptLexer.VOCABULARY.getSymbolicName(actualToken.getType());
+
+        assertEquals(
+                String.format("Input '%s' failed. Expected token type %s but got %s",
+                        input,
+                        TextScriptLexer.VOCABULARY.getSymbolicName(expectedTokenType),
+                        tokenName),
+                expectedTokenType,
+                actualToken.getType()
+        );
+    }
+    @Test
+    public void testReservedKeywords_InExpMode() {
+        // These should ALL fail to be NAME tokens.
+        // They must be recognized as their specific RESERVED_KEYWORD types.
+
+        checkToken("DECL INSERT",  TextScriptLexer.RESERVED_KEYWORD_INSERT);
+        checkToken("DECL REPLACE", TextScriptLexer.RESERVED_KEYWORD_REPLACE);
+        checkToken("DECL DELETE",  TextScriptLexer.RESERVED_KEYWORD_DELETE);
+
+        checkToken("DECL JUMP",    TextScriptLexer.RESERVED_KEYWORD_JUMP);
+        checkToken("DECL TO",      TextScriptLexer.RESERVED_KEYWORD_TO);
+
+        checkToken("DECL IF",      TextScriptLexer.RESERVED_KEYWORD_IF);
+        checkToken("DECL LOOP",    TextScriptLexer.RESERVED_KEYWORD_LOOP);
+        checkToken("DECL UNTIL",   TextScriptLexer.RESERVED_KEYWORD_UNTIL);
+        checkToken("DECL END",     TextScriptLexer.RESERVED_KEYWORD_END);
+
+        checkToken("DECL DECL",    TextScriptLexer.RESERVED_KEYWORD_DECL);
+        checkToken("DECL LET",     TextScriptLexer.RESERVED_KEYWORD_LET);
+    }
+
+    @Test
+    public void testDomainKeywords_InExpMode() {
+        checkToken("DECL CURSOR", TextScriptLexer.CURSOR);
+        checkToken("DECL EOF",    TextScriptLexer.K_EOF);
+        checkToken("DECL MATCH",  TextScriptLexer.MATCH);
+    }
+
+    @Test
+    public void testConnectionKeywords() {
+        checkToken("DECL THEN", TextScriptLexer.THEN);
+    }
+
+    @Test
+    public void testValidName_InExpMode() {
+        checkToken("DECL myVar", TextScriptLexer.NAME);
+        checkToken("DECL i",     TextScriptLexer.NAME);
+        checkToken("DECL loop5", TextScriptLexer.NAME);
+    }
+
 }

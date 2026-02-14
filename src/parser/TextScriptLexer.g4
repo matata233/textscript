@@ -26,7 +26,19 @@ CURSOR  : 'CURSOR';
 K_EOF   : 'EOF';   // EOF is reserved keyword, which to K_EOF
 MATCH   : 'MATCH';  // expression
 
-// connection keyword
+// Reserved keyword
+RESERVED_KEYWORD_DECL    : 'DECL';
+RESERVED_KEYWORD_LET     : 'LET';
+RESERVED_KEYWORD_INSERT  : 'INSERT';
+RESERVED_KEYWORD_REPLACE : 'REPLACE';
+RESERVED_KEYWORD_DELETE  : 'DELETE';
+RESERVED_KEYWORD_JUMP    : 'JUMP';
+RESERVED_KEYWORD_TO      : 'TO';
+RESERVED_KEYWORD_IF      : 'IF';
+RESERVED_KEYWORD_LOOP    : 'LOOP';
+RESERVED_KEYWORD_UNTIL   : 'UNTIL';
+RESERVED_KEYWORD_END     : 'END';
+// Connection keyword
 THEN    : 'THEN' -> mode(DEFAULT_MODE);
 
 // TextScript Types
