@@ -60,6 +60,11 @@ public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
     }
 
     @Override
+    public Delete visitDelete(TextScriptParser.DeleteContext ctx) {
+        return new Delete((Exp) ctx.exp().accept(this));
+    }
+
+    @Override
     public JumpTo visitJump_to(TextScriptParser.Jump_toContext ctx) {
         return new JumpTo((Exp) ctx.exp().accept(this));
     }

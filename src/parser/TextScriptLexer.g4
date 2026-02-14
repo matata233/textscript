@@ -3,7 +3,6 @@ lexer grammar TextScriptLexer;
 // we use the default mode only to recognise keywords that start statements
 // [ \t]+ In the language, spaces matter but the number of white spaces, tab indents, etc. do not"
 LEADING_SPACE   : [ \t]+ -> channel(HIDDEN); // before a keyword
-// TODO: A keyword to edit a specific text file
 DECL            : 'DECL' [ \t]+ -> mode(EXP_MODE);
 LET             : 'LET' [ \t]+ -> mode(EXP_MODE);
 INSERT          : 'INSERT' [ \t]+ -> mode(EXP_MODE);

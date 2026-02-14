@@ -280,6 +280,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (errors.isEmpty()) {
             while (fileContext.getCursor() + 1 <= fileContext.getEof()) {
+                System.out.println(fileContext.getCursor() + " " + fileContext.getEof());
                 assert condition instanceof Boolean;
                 if ((Boolean) condition) break;
                 for (Statement s : statements) {
@@ -326,8 +327,9 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
             if (i < 0) {
                 errors.append("DELETE was given number ").append(i).append(" which is negative.\n");
             } else if (fileContext.getCursor() + i > fileContext.getEof()) {
-                errors.append("DELETE was given number ").append(i).append(" which is out of bounds: cursor pos + ")
-                        .append(i).append("> EOF");
+                errors.append("DELETE was given number ").append(i).append(" which is out of bounds: ")
+                        .append(fileContext.getCursor()).append(" (cursor) + ")
+                        .append(i).append(" > ").append(fileContext.getEof()).append(" (EOF)");
             }
         }
 
