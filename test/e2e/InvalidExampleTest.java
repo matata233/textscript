@@ -63,4 +63,46 @@ public class InvalidExampleTest extends EndToEndTest{
     public void testError_DeleteOutOfBounds() throws Exception {
         runExpectError("invalid_example", "delete_oob", "out of bounds");
     }
+
+    @Test
+    public void testError_StringComparison() throws Exception {
+        runExpectError("invalid_example", "string_compare_invalid", "Only equality comparison");
+    }
+
+    @Test
+    public void testError_StringSubtraction() throws Exception {
+        runExpectError("invalid_example", "string_subtraction", "Only concatenation");
+    }
+
+    @Test
+    public void testError_InsertWrongType() throws Exception {
+        runExpectError("invalid_example", "insert_wrong_type", "not a string");
+    }
+
+    @Test
+    public void testError_ReplaceWrongType() throws Exception {
+        runExpectError("invalid_example", "replace_wrong_type", "not a string");
+    }
+
+    @Test
+    public void testError_JumpWrongType() throws Exception {
+        runExpectError("invalid_example", "jump_wrong_type", "not an integer");
+    }
+
+    @Test
+    public void testError_IfConditionDynamicMismatch() throws Exception {
+        runExpectError("invalid_example", "if_dynamic_check", "Mismatched types");
+    }
+
+    @Test
+    public void testError_LoopConditionDynamicMismatch() throws Exception {
+        runExpectError("invalid_example", "loop_dynamic_check", "Mismatched types");
+    }
+
+    @Test
+    public void testError_DeclInsideIf() throws Exception {
+        runExpectError("invalid_example", "declare_in_if", "global scope");
+    }
+
+    
 }

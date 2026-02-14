@@ -205,8 +205,10 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (errors.isEmpty()) {
             for (Statement s : statements) {
-                if (s.getClass().getName().equals("Decl")) {
+                if (s instanceof Decl) {
                     errors.append("DECL statements are only allowed at a global scope.\n");
+                    // NOT execute the bad statement!
+                    break;
                 }
                 s.accept(errors, this);
                 if (!errors.isEmpty()) break;
