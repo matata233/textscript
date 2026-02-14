@@ -169,7 +169,6 @@ public class EvaluatorIfThenTest extends EvaluatorTest {
         program.accept(errors, this.evaluator);
 
         assertFalse("Should report error for non-boolean IF condition", errors.isEmpty());
-        // TODO
     }
 
     @Test

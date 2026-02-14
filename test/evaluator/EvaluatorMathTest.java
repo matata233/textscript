@@ -84,7 +84,6 @@ public class EvaluatorMathTest extends EvaluatorTest {
 
         // Assert
         assertFalse("Should report error for Number + String", errors.isEmpty());
-        // TODO: Check for "type" or "mismatch" in error message
     }
 
     @Test

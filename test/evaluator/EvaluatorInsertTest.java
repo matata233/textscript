@@ -102,7 +102,6 @@ public class EvaluatorInsertTest extends EvaluatorTest {
         program.accept(errors, this.evaluator);
 
         assertFalse("Should report error for non-string insertion", errors.isEmpty());
-        // TODO
     }
 
     @Test
