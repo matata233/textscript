@@ -1,6 +1,7 @@
 LOOP UNTIL MATCH "End of list."
     IF MATCH "- " THEN
-        REPLACE "<li>"
+        DELETE 2
+        INSERT "<li>"
         LOOP UNTIL MATCH "\n"
         END LOOP
         INSERT "</li>"

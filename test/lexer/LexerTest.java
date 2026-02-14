@@ -207,7 +207,7 @@ public class LexerTest {
         String input = """
                 LOOP UNTIL CURSOR = EOF
                 IF MATCH " " THEN
-                REPLACE ""
+                DELETE 1
                 END IF
                 END LOOP
                 """;
@@ -224,10 +224,9 @@ public class LexerTest {
         assertEquals(TextScriptLexer.THEN, tokens.get(8).getType());
         assertEquals(TextScriptLexer.STMT_NEWLINE, tokens.get(9).getType()); // THEN -> Default Mode
 
-        // Line 3: REPLACE ""
-        assertEquals(TextScriptLexer.REPLACE, tokens.get(10).getType());
-        assertEquals(TextScriptLexer.STRING, tokens.get(11).getType());
-        assertEquals("\"\"", tokens.get(11).getText());
+        // Line 3: DELETE 1
+        assertEquals(TextScriptLexer.DELETE, tokens.get(10).getType());
+        assertEquals(TextScriptLexer.NUM, tokens.get(11).getType());
         assertEquals(TextScriptLexer.NEWLINE, tokens.get(12).getType());
 
         // Line 4: END IF

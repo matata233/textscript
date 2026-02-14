@@ -241,7 +241,7 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         if (!(value instanceof  Integer)) {
             errors.append("JUMP TO was given argument ").append(value).append(" which is not an integer.\n");
-        } else if ((Integer) value > fileContext.getEof()) {
+        } else if ((Integer) value < 0 || (Integer) value > fileContext.getEof()) {
             errors.append("JUMP TO was given argument ").append(value).append(" which is out of bounds.\n");
         }
 
@@ -313,6 +313,31 @@ public class Evaluator implements TextScriptVisitor<StringBuilder, Object> {
 
         return null;
 
+    }
+
+    @Override
+    public Object visit(StringBuilder errors, Delete d) {
+        Object value = d.getExp().accept(errors, this);
+
+        if (!(value instanceof Integer)) {
+            errors.append("DELETE was given argument ").append(value).append(" which is not a number.\n");
+        } else {
+            int i = (Integer) value;
+            if (i < 0) {
+                errors.append("DELETE was given number ").append(i).append(" which is negative.\n");
+            } else if (fileContext.getCursor() + i > fileContext.getEof()) {
+                errors.append("DELETE was given number ").append(i).append(" which is out of bounds: ")
+                        .append(fileContext.getCursor()).append(" (cursor) + ")
+                        .append(i).append(" > ").append(fileContext.getEof()).append(" (EOF)");
+            }
+        }
+
+        if (errors.isEmpty()) {
+            assert value instanceof Integer;
+            fileContext.delete((Integer) value);
+        }
+
+        return null;
     }
 
     // Program
