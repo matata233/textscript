@@ -1,5 +1,5 @@
 LOOP UNTIL CURSOR = EOF
     IF MATCH " " THEN
-        REPLACE ""
+        DELETE 1
     END IF
 END LOOP
