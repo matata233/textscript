@@ -36,8 +36,7 @@ exp       : exp (MULT | DIV) exp      // Priority 1: * /
 name      : NAME;
 
 condition : exp (EQ | LT | LE | GT | GE) exp
-          | MATCH exp
-          | exp;
+          | MATCH exp;
 
 
 
