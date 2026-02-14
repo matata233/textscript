@@ -1,5 +1,6 @@
 LOOP UNTIL CURSOR = EOF
     IF MATCH " " THEN
         DELETE 1
+        JUMP TO CURSOR - 1
     END IF
 END LOOP
