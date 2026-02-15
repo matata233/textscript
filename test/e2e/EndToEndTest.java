@@ -1,3 +1,10 @@
+/*
+ * Acknowledgement of AI Use:
+ * This file and its subclasses contain code modified with the assistance of Gemini (Jan-Feb 2026).
+ * AI was used across the file to support code refactoring, and to improve
+ * code structure, library usage, and readability.
+ */
+
 package e2e;
 
 import ast.Node;
@@ -93,6 +100,9 @@ public abstract class EndToEndTest {
      * Helper for Negative Tests
      * Passes IF the script throws the expected error message.
      * Fails if the script runs successfully (which it shouldn't!).
+     * @param folder The subfolder, the name of the test
+     * @param type The folder, the category name of the tests
+     * @param expectedErrorFragment important keywords from the error string
      */
     protected void runExpectError(String type, String folder, String expectedErrorFragment) throws Exception {
         Path folderPath = Paths.get(E2E_DIR, type, folder);
