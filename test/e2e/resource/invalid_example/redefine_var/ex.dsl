@@ -1,0 +1,3 @@
+DECL x
+LET x, 1
+DECL x

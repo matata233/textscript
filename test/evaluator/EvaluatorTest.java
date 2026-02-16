@@ -1,3 +1,10 @@
+/*
+ * Acknowledgement of AI Use:
+ * This file and its subclasses contain code modified with the assistance of Gemini (Jan-Feb 2026).
+ * AI was used across the file to support code refactoring, and to improve
+ * code structure, library usage, and readability.
+ */
+
 package evaluator;
 
 import ast.Program;

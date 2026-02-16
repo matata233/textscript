@@ -31,8 +31,6 @@ public class EvaluatorLetTest extends EvaluatorTest{
                 evaluator.getFileContext().isDeclared(varName));
 
         assertFalse("Should report error for undeclared variable", errors.isEmpty());
-        // TODO
-//        assertTrue("Error message should mention 'x'", errors.toString().contains("x"));
     }
 
     @Test
@@ -96,7 +94,6 @@ public class EvaluatorLetTest extends EvaluatorTest{
 
         assertFalse("Should report error when reading an uninitialized variable",
                 errors.isEmpty());
-        // TODO
     }
     @Test
     public void testLet_AssignMathExp() {

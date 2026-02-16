@@ -81,7 +81,6 @@ public class EvaluatorJumpToTest extends EvaluatorTest {
 
         assertFalse("Should report error for out of bounds jump", errors.isEmpty());
 
-        //TODO
     }
 
     @Test
@@ -121,7 +120,6 @@ public class EvaluatorJumpToTest extends EvaluatorTest {
 
         assertFalse("Should report error for non-numeric jump index", errors.isEmpty());
 
-        //TODO
     }
 
     @Test
@@ -136,8 +134,6 @@ public class EvaluatorJumpToTest extends EvaluatorTest {
 
         assertFalse("Should report error for out of bounds jump",errors.isEmpty());
         assertEquals(0, context.getCursor());
-        //TODO
-        //should we do something about Jump to negative value?
     }
 
 }

@@ -46,10 +46,6 @@ public class EvaluatorDeclTest extends EvaluatorTest {
 
         // an errors should be added, duplicate variable
         assertFalse("Errors should not be empty", errors.isEmpty());
-        // TODO: Decide on error format. Uncomment when ready.
-//        String errorMsg = errors.toString();
-//        assertTrue("Error message should mention the variable name", errorMsg.contains("x"));
-//        assertTrue("Error message should mention 'already declared'", errorMsg.contains("already declared"));
     }
 
     @Test
@@ -69,7 +65,6 @@ public class EvaluatorDeclTest extends EvaluatorTest {
         assertNoErrors();
     }
 
-    // TODO: what about variable case sensitivity?
     @Test
     public void testDecl_CaseSensitivity() {
         List<Statement> stmts = new ArrayList<>();

@@ -47,7 +47,6 @@ public class EvaluatorConditionTest extends EvaluatorTest {
         // Should return null (failure), AND report error
         assertNull(result);
         assertFalse("Errors should not be empty", errors.isEmpty());
-        // TODO
     }
     @Test
     public void testMatch_Success() {

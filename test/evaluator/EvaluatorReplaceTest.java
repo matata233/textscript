@@ -115,7 +115,6 @@ public class EvaluatorReplaceTest extends EvaluatorTest {
         program.accept(errors, this.evaluator);
 
         assertFalse("Should report error for non-string replacement", errors.isEmpty());
-        // TODO
     }
 
     @Test

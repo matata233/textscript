@@ -1,3 +1,14 @@
+/*
+ * This file is adapted from course examples and exercises:
+ * (tinyVar, tinyHTML, tinyHTMLColored, and verboseTurtle-starter).
+ * * Modifications have been made to support the specific requirements of this DSL.
+ *
+ * Acknowledgement of AI Use:
+ * This file contains code modified with the assistance of Gemini (Jan-Feb 2026).
+ * AI was used across the file to support code refactoring, and to improve
+ * code structure, library usage, and readability.
+ */
+
 package parser;
 
 import ast.Program;
@@ -344,7 +355,6 @@ public class ParserTest {
         assertEquals(expectedAst, actualAst);
     }
 
-    // TODO: fail cases
     // --- NEGATIVE TESTS ---
 
     @Test
