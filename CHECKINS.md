@@ -482,7 +482,3 @@ Follow-up questions after the task:
 2. Do you find the error messages are easy to understand and trace the error, helpful to debug? (If the user encounters any errors)
 3. When you used REPLACE for the first time, did it behave how you expected? If not, what did you expect it to do?
 4. Did you encounter any issues where text disappeared or looked wrong? How did you fix it?
-
-## Meeting notes
-
-- TBA
