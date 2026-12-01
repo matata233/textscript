@@ -10,7 +10,7 @@ INSERT "Goodbye!"
 
 🎥 **[Demo video](https://www.youtube.com/watch?v=HHbyfG8D58A)**
 
-*Group project for UBC CPSC 410, Winter 2025.*
+*Group project for UBC CPSC 410, 2025.*
 
 ## Tech Stack
 - **Language:** Java 21
