@@ -10,7 +10,7 @@ INSERT "Goodbye!"
 
 🎥 **[Demo video](https://www.youtube.com/watch?v=HHbyfG8D58A)**
 
-*Group project for UBC CPSC 410, Winter 2026.*
+*Group project for UBC CPSC 410, Winter 2025.*
 
 ## Tech Stack
 - **Language:** Java 21
@@ -23,7 +23,7 @@ INSERT "Goodbye!"
 - Control flow: `IF ... THEN` and `LOOP UNTIL`, with comparisons, logic operators, and `MATCH`
 - Readable error messages for syntax and rule violations; evaluation stops at the failing statement
 
-## My Contributions (Jia Jun Liu)
+## My Contributions
 - **Testing lead:** wrote ~2.8k lines of tests across the lexer, parser, evaluator, and end-to-end suites, including invalid-input and edge-case examples
 - **Lexer & parser:** wrote the initial ANTLR lexer and parser grammars; fixed escape-character and reserved-keyword bugs
 - **AST:** implemented condition nodes, cursor/EOF nodes, and comparison operators; added `equals`/`hashCode` to make nodes testable
