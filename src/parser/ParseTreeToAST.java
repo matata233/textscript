@@ -13,7 +13,7 @@ import java.util.List;
 public class ParseTreeToAST extends TextScriptParserBaseVisitor<Node> {
     // make sure to generate ANTLR recognizers and set as generated sources root
 
-    // Code has been referenced from https://github.students.cs.ubc.ca/CPSC410-2025W-T2/TinyVars
+    // Code adapted from TinyVars, an in-class example from UBC CPSC 410
     @Override
     public Program visitProgram(TextScriptParser.ProgramContext ctx) {
         List<Statement> statements = new ArrayList<>();

@@ -9,7 +9,7 @@ import ast.expressions.*;
 import ast.expressions.Number;
 import ast.statements.*;
 
-// Code referenced from https://github.students.cs.ubc.ca/CPSC410-2025W-T2/TinyVars
+// Code adapted from TinyVars, an in-class example from UBC CPSC 410
 public interface TextScriptVisitor<C,T> {
     T visit(C context, Program p);
 

@@ -6,7 +6,7 @@ import visitors.TextScriptVisitor;
 import java.util.List;
 import java.util.Objects;
 
-// Most AST code has been referenced from https://github.students.cs.ubc.ca/CPSC410-2025W-T2/TinyVars
+// Most AST code is adapted from TinyVars, an in-class example from UBC CPSC 410
 public class Program extends Node {
     private final List<Statement> statements;
 
